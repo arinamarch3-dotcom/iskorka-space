@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Искорка — космическое путешествие</title>
+  <style>:root{--bg:#0e1229;--panel:#171d3a;--panel2:#20274b;--border:#343e65;--text:#f8f7ff;--muted:#b9c4e2;--accent:#ffd471;--mint:#76e9c4;--violet:#a99aff;--red:#ffb5bc;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -15%,#3b275d 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px} :focus-visible{outline:3px solid var(--mint)}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.45}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 4%;background:#11152d;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;line-height:1.15}.brand-icon{color:var(--accent);font-size:34px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.topbar nav{display:flex;gap:24px;flex-wrap:wrap}.topbar nav a{color:var(--muted);font-weight:600}.topbar nav a.active,.topbar nav a:hover{color:var(--accent)}.top-fuel{background:#2f2947;color:var(--accent);border:1px solid #594969;border-radius:24px;padding:7px 15px;white-space:nowrap}
+.shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:36px;padding:32px 4% 50px;min-height:80vh}.sidebar{padding:12px 0;align-self:start;position:sticky;top:16px}.sidebar-title,.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--violet)}#progress-text{font-size:14px;margin:8px 0;color:var(--muted)}.progress-track{height:8px;background:#343a58;border-radius:10px;overflow:hidden;margin-bottom:23px}#progress-fill{background:linear-gradient(90deg,var(--violet),var(--mint));height:100%;transition:width .25s}.side-module{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin:17px 0 5px}.side-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 9px;color:var(--muted);font-size:14px;border-radius:9px}.side-item .status{margin-left:auto;font-size:12px}.side-item.active{background:#32345c;color:white}.side-item.done .status{color:var(--mint)}.side-item.locked{opacity:.55}.side-item:not(.locked):hover{background:var(--panel2)}
+main{min-width:0}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;min-height:350px;border-radius:28px;padding:36px;background:radial-gradient(ellipse at 82% 30%,#6d428c,transparent 55%),linear-gradient(130deg,#26345e,#292449);border:1px solid #55537d}.hero h1{font-size:clamp(32px,4vw,51px);line-height:1.07;letter-spacing:-1.5px;margin:12px 0 16px}.hero p{max-width:480px;color:#e0e4ff}.hero-art{height:290px;width:100%}.hero-art svg{width:100%;height:100%}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#241b2b;border:none;border-radius:13px;padding:12px 20px;font-weight:800;text-decoration:none}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}.btn.danger{background:transparent;color:var(--red);border:1px solid #79515e}.button-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 14px}.section-head h2{margin:0;font-size:25px}.section-head small,.muted{color:var(--muted)}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.module{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:19px;min-width:0}.module-header{display:flex;align-items:center;gap:13px;margin-bottom:14px}.module-number{background:#343361;color:var(--accent);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none}.module h3{margin:0;font-size:19px;line-height:1.25}.mission{display:flex;gap:12px;align-items:center;padding:11px 7px;border-top:1px solid var(--border)}.mission .mission-name{flex:1;line-height:1.3;font-weight:650}.mission small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.mission .badge{font-size:11px;border-radius:20px;padding:4px 8px;background:#303956;color:var(--muted);white-space:nowrap}.mission .badge.open{background:#57452e;color:var(--accent)}.mission .badge.done{background:#244c47;color:var(--mint)}.mission.locked{opacity:.6}.mission:not(.locked):hover{background:#242c50;border-radius:10px}.orb{width:45px;height:45px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset -9px -6px 15px #0005;position:relative;font-size:24px;background:var(--planet,#9e9ecb)}.orb.sun{background:radial-gradient(circle at 30% 30%,#fff3a6,#ffbb4b 45%,#e67539);box-shadow:0 0 25px #ffae4e77}.orb.mercury{background:radial-gradient(circle at 30% 30%,#e2dacd,#867f8d)}.orb.venus{background:repeating-linear-gradient(15deg,#e3ac54 0 8px,#f9d088 10px 15px)}.orb.earth{background:radial-gradient(ellipse at 27% 28%,#72cf9d 0 17%,transparent 19%),radial-gradient(ellipse at 65% 60%,#56b77f 0 24%,transparent 25%),#428bd9}.orb.mars{background:radial-gradient(ellipse at 30% 30%,#eba87c,#ae493c 70%)}.orb.jupiter{background:radial-gradient(ellipse at 65% 65%,#b7443e 0 11%,transparent 13%),repeating-linear-gradient(8deg,#d79769 0 8px,#f3d5ab 8px 15px,#9b6755 16px 23px)}.orb.saturn{background:repeating-linear-gradient(10deg,#eac98b 0 9px,#ac885b 10px 14px)}.orb.saturn:after{content:"";position:absolute;width:140%;height:32%;border:3px solid #e1bc98;border-radius:50%;transform:rotate(-24deg)}.orb.uranus{background:linear-gradient(35deg,#61a8c5,#b8f1eb)}.orb.neptune{background:linear-gradient(25deg,#4359ba,#79a3f8)}.orb.pluto{background:radial-gradient(ellipse at 25% 65%,#e4d2c1 0 25%,transparent 27%),#8f778e}.orb.asteroid{background:#927d7a;border-radius:40% 55% 36% 50%}.orb.start{background:#474b88}
+.lesson-hero{display:flex;align-items:center;gap:24px;padding:28px;border-radius:24px;background:linear-gradient(120deg,#262d55,#382b51);border:1px solid #53517e}.lesson-hero .orb{width:124px;height:124px;font-size:52px}.lesson-hero h1{margin:7px 0;font-size:clamp(28px,4vw,42px);line-height:1.15}.lesson-hero p{color:var(--muted);margin:8px 0}.back{display:inline-block;margin-bottom:15px;color:var(--muted);font-weight:650}.back:hover{text-decoration:underline}.card{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:var(--radius);margin-top:19px}.card h2{font-size:24px;margin:0 0 10px;line-height:1.3}.card h3{margin:15px 0 4px}.card p{margin:8px 0 14px}.talk{display:flex;gap:15px;align-items:start;background:#213e44;border:1px solid #376463;border-radius:16px;padding:17px;margin-top:20px}.talk .avatar{font-size:33px;flex:none}.talk strong{color:var(--mint)}.talk p{margin:3px 0;white-space:pre-line}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.fact{padding:17px;border-radius:14px;background:var(--panel2)}.fact h3{margin:0 0 6px;color:var(--accent);font-size:18px}.fact p{margin:0}.activity-options{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0}.option{color:var(--text);background:var(--panel2);border:1px solid #495478;border-radius:12px;padding:10px 15px}.option:hover,.option.selected{border-color:var(--violet);background:#363666}.option.correct{background:#244e43;border-color:var(--mint)}.option.wrong{background:#532e43;border-color:var(--red)}.feedback{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2)}.feedback.good{color:var(--mint)}.feedback.bad{color:var(--red)}.question{margin:15px 0;padding:15px;background:var(--panel2);border-radius:14px;border:1px solid transparent;min-width:0}.question legend{font-weight:750;padding:0 5px}.question label{display:flex;align-items:start;gap:9px;cursor:pointer;padding:7px 9px;border-radius:8px}.question label:hover{background:#30395c}.question input{accent-color:var(--accent);margin-top:6px}.question.correct{border-color:var(--mint)}.question.wrong{border-color:var(--red)}.result-box{background:#2c3150;border:1px solid #535d89;padding:18px;border-radius:14px;margin-top:18px}.result-box h3{margin:0 0 5px}.fuel-segments{display:flex;gap:5px;margin:12px 0}.fuel-segments span{width:45px;height:13px;border-radius:4px;background:#46506c}.fuel-segments .filled{background:var(--accent)}textarea{display:block;width:100%;min-height:100px;resize:vertical;background:#10162d;border:1px solid #4c557a;color:white;padding:12px;border-radius:10px;margin:10px 0}.journal-entry{border-bottom:1px solid var(--border);padding:14px 0}.journal-entry:last-child{border:0}.journal-entry p{white-space:pre-wrap;overflow-wrap:anywhere}.notice{background:#282e4c;padding:14px;border-radius:12px;color:var(--muted)}.sources a{color:var(--mint);text-decoration:underline;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;gap:12px;padding:18px 4%;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}.completion{border-color:#567f70;background:linear-gradient(130deg,#20464c,#243153)}.sr-status{min-height:1.5em}.order-list{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.order-list span{background:#37345a;border-radius:8px;padding:7px 10px}.quiz-note{font-size:14px;color:var(--muted)}
+@media(max-width:1000px){.shell{grid-template-columns:195px minmax(0,1fr);gap:20px;padding:24px 3%}.hero{padding:25px}.hero-art{height:220px}.module-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.topbar{flex-wrap:wrap;gap:10px;padding:14px 4%}.topbar nav{order:3;width:100%;justify-content:space-between;gap:12px;font-size:14px}.shell{display:block;padding:15px 4% 30px}.sidebar{position:static;padding:4px 0 8px}.sidebar #route{display:none}.progress-track{margin-bottom:10px}.hero{grid-template-columns:1fr;padding:22px;min-height:0}.hero-art{height:180px;order:-1}.hero h1{font-size:33px}.lesson-hero{padding:19px;gap:16px}.lesson-hero .orb{width:72px;height:72px;font-size:32px}.card{padding:17px}.facts{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
+.tilt-model{max-width:470px;background:#10162d;border:1px solid var(--border);padding:18px;border-radius:14px;margin:15px 0}.tilt-model svg{display:block;width:100%;max-height:180px}.tilt-model input{width:100%;accent-color:var(--accent)}.tilt-model label{display:block}.tilt-model .button-row{margin-top:10px}.tilt-model p{font-size:14px}
+
+/* Заключительный модуль и печатный сертификат */
+.final-module{grid-column:1/-1;border-color:#776345;background:linear-gradient(130deg,var(--panel),#292645)}
+.final-orb{background:radial-gradient(circle at 35% 30%,#ffe4a3,#c68934);color:#38284a;font-weight:900}
+.review-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.review-links .btn{font-size:14px;padding:8px 12px}
+.reflection-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.name-input{display:block;width:100%;max-width:520px;background:#10162d;border:1px solid #4c557a;color:#fff;padding:12px 15px;border-radius:10px;margin:10px 0 16px}
+.certificate-document{background:#f9f3df;color:#272440;padding:16px;border-radius:10px;margin-top:24px;text-align:center;box-shadow:0 8px 25px #0004;font-family:"Segoe UI",Arial,sans-serif}
+.certificate-border{border:3px double #8d6e36;padding:28px 20px 20px;position:relative;background:radial-gradient(ellipse at top,#fffdf5,transparent 65%)}
+.certificate-kicker{font-size:11px;letter-spacing:2px;font-weight:750;color:#725826}
+.certificate-emblem{font-size:54px;line-height:1.1;color:#b58532;margin:14px 0 4px}
+.certificate-document h2{font-size:clamp(26px,5vw,46px);letter-spacing:4px;line-height:1.2;margin:9px 0}
+.certificate-subtitle{font-size:21px;color:#6d5387;margin:4px 0 19px}
+.certificate-document p{margin:10px 0}
+.certificate-name{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);line-height:1.2;color:#37275e;border-bottom:1px solid #aa9259;padding:8px 0 12px;margin:0 auto;max-width:90%;overflow-wrap:anywhere}
+.certificate-document h3{font-size:clamp(17px,3vw,25px);line-height:1.3;margin:10px 0 20px}
+.certificate-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#ede3c9;border-radius:8px;padding:12px 8px}
+.certificate-stats strong,.certificate-stats span{display:block}
+.certificate-stats strong{font-size:22px;color:#513e79}
+.certificate-stats span{font-size:12px}
+.certificate-note{font-size:14px;font-weight:600;color:#715626}
+.certificate-sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #bfa977;padding-top:12px;margin-top:21px;font-size:13px}
+.certificate-disclaimer{font-size:10px;color:#675b48}
+@media(max-width:480px){.certificate-document{padding:7px}.certificate-border{padding:19px 10px}.certificate-document h2{letter-spacing:1px}.certificate-stats{gap:4px;padding:8px 4px}.certificate-stats strong{font-size:17px}.certificate-stats span{font-size:10px}.certificate-sign{justify-content:center}.mission .mission-name{overflow-wrap:anywhere}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body:has(#certificate-document){background:#fff;color:#272440}
+ body:has(#certificate-document) .topbar,body:has(#certificate-document) .sidebar,body:has(#certificate-document) footer{display:none!important}
+ body:has(#certificate-document) .shell{display:block;margin:0;padding:0;min-height:0;max-width:none}
+ body:has(#certificate-document) #main>*:not(#certificate-preview){display:none!important}
+ #certificate-preview{width:100%}
+ #certificate-document{box-shadow:none;margin:0;padding:5mm;border-radius:0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #certificate-document .certificate-border{padding:7mm 12mm 5mm}
+ #certificate-document .certificate-emblem{font-size:36px;margin:6px 0 2px}
+ #certificate-document h2{font-size:36px;margin:5px 0}
+ #certificate-document .certificate-subtitle{margin:3px 0 10px;font-size:18px}
+ #certificate-document .certificate-name{font-size:32px}
+ #certificate-document h3{font-size:21px;margin:7px 0 12px}
+ #certificate-document p{margin:6px 0}
+ #certificate-document .certificate-sign{margin-top:10px}
+}
+
+/* Пролог: иллюстрированная сценка с последовательными репликами */
+.intro-scene{margin-top:20px;padding:24px;border:1px solid #565280;border-radius:var(--radius);background:radial-gradient(ellipse at 16% 45%,#51416f 0,transparent 50%),#1d2445}
+.intro-header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:13px}
+.intro-header h2{font-size:25px;line-height:1.25;margin:5px 0 0}
+.intro-count{flex:none;color:var(--accent);font-size:14px;font-weight:700;background:#352e4e;border:1px solid #66567c;border-radius:20px;padding:5px 12px}
+.intro-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:center}
+.intro-art{width:100%;min-width:0;max-height:260px;display:flex;align-items:center;justify-content:center}
+.intro-art svg{display:block;width:100%;max-height:260px}
+.intro-dialog{min-width:0}
+.intro-speaker{display:flex;align-items:center;gap:8px;color:var(--mint);font-weight:800;font-size:18px;margin:0 0 8px}
+.intro-speaker span{font-size:25px;line-height:1}
+.intro-message{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:230px;width:100%;text-align:left;padding:20px;color:var(--text);background:#18363f;border:1px solid #4c807f;border-radius:6px 18px 18px 18px;font:inherit;overflow-wrap:anywhere}
+.intro-message:hover{border-color:var(--mint);background:#20434b}
+.intro-chapter{display:block;color:var(--mint);font-weight:700;font-size:13px;margin-bottom:8px}
+.intro-line{display:block;font-size:clamp(16px,1.7vw,19px);line-height:1.55}
+.intro-click{display:block;font-size:12px;color:var(--mint);font-weight:650;align-self:end}
+.intro-dots{display:flex;justify-content:center;gap:7px;margin:20px 0 15px}
+.intro-dot{width:9px;height:9px;background:#505979;border-radius:50%}
+.intro-dot.seen{background:var(--mint)}
+.intro-dot.current{width:24px;border-radius:10px;background:var(--accent)}
+.intro-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between}
+.intro-replay{background:transparent;color:var(--muted);border:0;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.intro-hint{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin:15px 0 0}
+#theory{scroll-margin-top:18px}
+@media(max-width:850px){.intro-stage{grid-template-columns:1fr;gap:6px}.intro-art,.intro-art svg{max-height:150px}.intro-message{min-height:200px}}
+@media(max-width:480px){.intro-scene{padding:16px}.intro-header h2{font-size:21px}.intro-count{padding:4px 9px;font-size:12px}.intro-message{padding:15px}.intro-controls .btn{padding:9px 13px;font-size:14px}.intro-controls #intro-next{flex:1}.intro-replay{font-size:13px}.intro-art,.intro-art svg{max-height:130px}}
+
+.reading-card{display:flex;align-items:center;gap:1.2rem;background:var(--panel2);padding:1.3rem;border-radius:14px;min-height:145px}
+.reading-picture{display:grid;place-items:center;flex:none;width:4.5rem;height:4.5rem;border-radius:50%;background:#32395a;font-size:2.4rem}
+.reading-card h3{margin:0;color:var(--accent)}
+.reading-card p{max-width:60ch;margin:.4rem 0 0}
+.reading-controls{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.question{width:100%;max-width:100%;min-inline-size:0;box-sizing:border-box}
+.question legend{float:left;display:block;width:100%;max-width:100%;padding:0;margin:0 0 .65rem;overflow-wrap:anywhere;white-space:normal}
+.question legend+label{clear:both}
+.question label span,.answer-feedback{min-width:0;overflow-wrap:anywhere}
+.question input{flex:none}
+@media(max-width:480px){.reading-card{align-items:flex-start;flex-direction:column;gap:.6rem}.reading-picture{width:3rem;height:3rem;font-size:1.8rem}.reading-controls .btn{padding:.55rem .75rem}}
+
+.reading-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
+.diagram{display:block;width:100%;max-width:620px;margin:12px auto;height:auto}
+.figure{min-width:0}
+.figure .diagram{margin:0}
+.reading-card:has(.diagram[viewBox$="410"]),.reading-card:has(.diagram[viewBox$="490"]){grid-template-columns:1fr}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+details{margin-top:9px;font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;background:var(--panel2);border-radius:14px;padding:12px;margin:9px 0}
+.pair select{min-width:0;width:100%;white-space:normal;color:white;background:#111932;border:1px solid #65739b;padding:10px;border-radius:9px}
+.pair select[aria-invalid=true]{border:2px solid var(--red)}
+.pair select[aria-invalid=false]{border:2px solid var(--mint)}
+.media:not(:empty){margin:14px 0}
+.media input,.media img,.media video{display:block;width:100%;max-width:480px;max-height:300px;object-fit:contain;margin:12px 0}
+.media a{color:var(--mint);text-decoration:underline;margin-right:16px}
+.media input::file-selector-button{background:#373b67;border:0;border-radius:8px;color:white;padding:10px;cursor:pointer}
+.sky{position:relative;max-width:600px;aspect-ratio:1.8;background:radial-gradient(ellipse at 60% 60%,#323563,#11152c);border-radius:16px}
+.sky svg{position:absolute;width:100%;height:100%}
+.sky button{position:absolute;transform:translate(-50%,-50%);color:#ffe4a3;background:transparent;border:0;line-height:1;font-size:23px;padding:4px}
+.sky button:hover{color:white}
+.strip{display:flex;text-align:center;gap:6px}
+.strip>div{min-width:0;flex:1}
+#workshop{margin-bottom:16px}
+.running .spin{animation:turn 2.6s linear 3}
+@keyframes turn{0%,100%{transform:translateX(-43px)}25%,75%{transform:translateX(0)}50%{transform:translateX(43px)}0%,50%{opacity:1}51%,99%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.running .spin{animation:none}}
+@media(max-width:980px){.reading-card,.pair{grid-template-columns:1fr}}
+@media(max-width:540px){.reading-card{padding:12px}.figure{margin:0 -6px}.reading-controls{gap:6px}.strip{flex-direction:column}.strip svg{max-width:240px}}
+.figure .diagram{margin-inline:auto}
+.zoom{display:block;margin:10px auto 0;font-size:1rem}
+.large-art{width:min(92vw,960px);max-height:92vh;background:#101934;color:white;border:1px solid #828cbd;border-radius:16px;padding:10px;box-sizing:border-box}
+.large-art::backdrop{background:#040921db}
+.large-art form{text-align:right;position:sticky;top:0;background:#101934}
+.large-art div{overflow:auto}
+.large-art .diagram{min-width:480px;max-width:none}
+.orb.painted{background:none;box-shadow:none;overflow:visible}
+.orb.painted svg{display:block;width:100%;height:100%;overflow:visible}
+.figure:has(.zoom){grid-column:1/-1}
+.reading-card:has(.zoom){grid-template-columns:1fr}
+.figure svg{animation:arrive .32s ease-out}
+@keyframes arrive{from{opacity:.35;transform:translateY(6px)}}
+@keyframes radiate{to{opacity:.62}}
+.radiance{animation:radiate 3s ease-in-out infinite alternate}
+@keyframes eddyTurn{to{transform:rotate(360deg)}}
+.eddy,.satellite{transform-origin:0 0;transform-box:view-box;animation:eddyTurn 7s linear infinite}
+.satellite{animation-duration:18s;animation-direction:reverse}
+@keyframes drift{to{transform:translateY(6px)}}
+.float{animation:drift 2s ease-in-out alternate infinite}
+@keyframes breeze{to{transform:translateX(63px)}}
+.flow{animation:breeze 2s linear infinite}
+@media(prefers-reduced-motion:reduce){.figure svg,.radiance,.eddy,.satellite,.float,.flow{animation:none}}
+
+/* Цвета остановок и игровые паузы */
+.module-grid .module{background:linear-gradient(145deg,var(--tint,#433355),var(--panel) 58%);border-top:3px solid var(--accent)}
+.module-grid .module-number{color:#181937;background:var(--accent);border-radius:50%}
+.module-grid .mission{border-radius:14px}
+main[style*="--tint"] .lesson-hero{
+ background:radial-gradient(circle at 85% 20%,#fff8cd 1.5px,transparent 2px),
+ radial-gradient(circle at 89% 64%,#ffffffa8 1px,transparent 2px),
+ radial-gradient(circle at 95% 42%,#fff8cd 2px,transparent 3px),
+ repeating-radial-gradient(ellipse at 110% 122%,transparent 0 58px,#ffffff0c 59px 60px,transparent 61px 83px),
+ linear-gradient(var(--angle),var(--tint),#192040 84%);
+ border-color:var(--tint);gap:clamp(20px,3vw,48px)}
+main[style*="--tint"] .eyebrow{color:var(--accent)}
+main[style*="--tint"] .talk{background:linear-gradient(105deg,var(--tint),#1a2542 62%);border:1px solid #ffffff21;border-radius:6px 22px 22px 22px}
+main[style*="--tint"] .talk strong{color:var(--accent)}
+#theory .reading-card{background:linear-gradient(125deg,#202749 55%,var(--tint));border:1px solid #ffffff14}
+#training,#quiz{border-top:3px solid var(--accent)}
+#training+.card{background:linear-gradient(155deg,var(--tint),var(--panel) 180px)}
+.play-break{margin-top:19px;padding:clamp(16px,3vw,28px);border-radius:22px;border:1px dashed var(--accent);background:linear-gradient(115deg,#171b37 15%,var(--tint));overflow-wrap:anywhere}
+.play-break h2{line-height:1.25;font-size:clamp(21px,3vw,27px);margin:5px 0 16px}
+.puzzle,.rhyme{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:22px}
+.verse,.rhyme,.ending{font-size:clamp(17px,1.55vw,20px);line-height:1.65}
+.verse{padding-left:16px;border-left:3px solid var(--accent)}
+.clues,.verses{display:grid;gap:9px}
+.clues details,.verses button{background:#10172dd9;border-radius:13px;border:1px solid #ffffff35;color:var(--text);min-width:0}
+.clues summary,.verses button{padding:11px 15px;cursor:pointer;font-weight:650;text-align:left}
+.clues summary{color:var(--accent)}
+.clues p{margin:0;padding:0 15px 14px}
+.rhyme{grid-template-columns:1fr 1.3fr}
+.verses{grid-template-columns:repeat(2,minmax(0,1fr));font-size:16px}
+.verses button{padding:9px 10px}
+.verses button[aria-expanded=true]{background:var(--accent);color:#241b2b}
+.play-break .reveal{margin-top:18px}
+.ending{border-top:1px dashed #ffffff5e;margin-top:16px;padding-top:16px}
+.ending p{font-size:16px;margin-bottom:0}
+.ending b{color:var(--accent)}
+@media(max-width:1050px){.rhyme,.puzzle{grid-template-columns:1fr;gap:14px}}
+@media(max-width:480px){.play-break .eyebrow{letter-spacing:1px}.lesson-hero>div{min-width:0;overflow-wrap:anywhere}.verses button{font-size:15px}.play-break .reveal{width:100%}}
+.recap{display:flex;flex-wrap:wrap;gap:14px 30px;padding:18px;background:#111931b3;border-radius:14px;font-size:17px}
+.recap strong{flex-basis:100%;color:var(--accent)}
+.recap+p{color:#efe4ff;margin:13px 0 22px}
+</style>
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#map"><span class="brand-icon">✦</span><span>Искорка<small>КОСМИЧЕСКАЯ ШКОЛА</small></span></a>
+    <nav aria-label="Главное меню">
+      <a href="#map" id="nav-map">Маршрут</a>
+      <a href="#journal" id="nav-journal">Бортжурнал</a>
+      <a href="#help" id="nav-help">Правила</a>
+    </nav>
+    <div class="top-fuel" title="Сумма лучших результатов"><span>⚡</span> <strong id="fuel">0</strong><span class="fuel-label"> искр</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">ТВОЯ ЭКСПЕДИЦИЯ</div>
+      <div id="progress-text"></div>
+      <div class="progress-track" role="progressbar" aria-label="Прогресс курса" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progress-track"><div id="progress-fill"></div></div>
+      <nav id="route" aria-label="Темы курса"></nav>
+    </aside>
+    <main id="main" tabindex="-1"><p>Загружаем карту путешествия…</p><p>Если карта не появилась, <a style="text-decoration:underline" href="./">обнови страницу</a>.</p></main>
+  </div>
+  <footer>✦ Искорка · Первое знакомство с Солнечной системой <span>Учебный проект · 3–4 классы</span></footer>
+  <noscript>Для работы курса необходимо включить JavaScript в браузере.</noscript>
+<script>
+// Весь учебный материал хранится отдельно от логики сайта.
+// q: вопрос, варианты, номер правильного варианта (с нуля), объяснение.
+const MODULES = [
+  {title:"Организационно-навигационный блок", ids:[0]},
+  {title:"Звёздный старт", ids:[1]},
+  {title:"Планеты земной группы", ids:[2,3,4,5]},
+  {title:"Планеты-гиганты", ids:[6,7,8,9]},
+  {title:"Карликовые планеты", ids:[10]},
+  {title:"Малые космические тела", ids:[11]}
+];
+// Пролог: каждая реплика показывается отдельно.
+const INTRO_SCENES = [
+  {"title": "Знакомство", "text": "Привет! Меня зовут Гелик. Я космический исследователь из далёкого Солнечного города. А это «Искорка» — мой маленький звездолёт!"},
+  {"title": "Зачем я прилетел", "text": "Я прилетел на твою планету, чтобы показать земным ребятам, сколько удивительных мест скрывается в Солнечной системе."},
+  {"title": "Космическая буря", "text": "Но по дороге попал в космическую бурю: корабль потерял заряд, а большая часть моих записей о планетах исчезла."},
+  {"title": "Нужен напарник", "text": "Мне нужен помощник, который не боится задавать вопросы. У «Искорки» есть особый двигатель: бортовой компьютер превращает правильные ответы в искры знаний."},
+  {"title": "Искры знаний", "text": "Каждый верный ответ в проверочном задании даёт одну искру. Если наберём хотя бы три из четырёх, сможем отправиться к следующей остановке. А если ошибёмся, разберёмся и попробуем снова!"},
+  {"title": "Наша миссия", "text": "Давай восстановим записи, исследуем Солнце, планеты и другие космические тела. Свои открытия будем записывать в бортжурнал, а в конце вернёмся на Землю и поделимся ими с твоими друзьями."},
+  {"title": "Готов к старту?", "text": "Станешь моим напарником? Тогда проверим, готовы ли мы к старту!"}
+];
+const LESSONS = [
+  {
+    "id": 0,
+    "title": "Стартовая площадка",
+    "short": "Стартовая площадка",
+    "planet": "start",
+    "emoji": "🚀",
+    "time": "5–7 мин",
+    "goal": "Разберёмся, как лететь дальше и вести бортжурнал.",
+    "story": "Привет! Меня зовут Гелик. Я космический исследователь из далёкого Солнечного города. А это «Искорка» — мой маленький звездолёт! Я прилетел на твою планету, чтобы показать земным ребятам, сколько удивительных мест скрывается в Солнечной системе. Но по дороге попал в космическую бурю: корабль потерял заряд, а большая часть моих записей о планетах исчезла. Мне нужен помощник, который не боится задавать вопросы. У «Искорки» есть особый двигатель: бортовой компьютер превращает правильные ответы в искры знаний. Каждый верный ответ в проверочном задании даёт одну искру. Если наберём хотя бы три из четырёх, сможем отправиться к следующей остановке. А если ошибёмся, разберёмся и попробуем снова! Давай восстановим записи, исследуем Солнце, планеты и другие космические тела. Свои открытия будем записывать в бортжурнал, а в конце вернёмся на Землю и поделимся ими с твоими друзьями. Станешь моим напарником? Тогда проверим, готовы ли мы к старту!",
+    "facts": [
+      [
+        "Маршрут",
+        "Поможем Гелику восстановить записи о Солнце, восьми планетах и других космических телах.",
+        "launch"
+      ],
+      [
+        "Порядок действий",
+        "Прочитай карточки, потренируйся с Геликом, выполни практическое задание и пройди тест.",
+        "steps"
+      ],
+      [
+        "Искры знаний",
+        "Каждый верный ответ в тесте даёт одну искру. Чтобы лететь дальше, собери хотя бы три искры из четырёх.",
+        "sparks"
+      ],
+      [
+        "Вторая попытка",
+        "Если искр мало, перечитай объяснения и повтори тест. Компьютер запомнит лучший результат за эту остановку. Искры за разные попытки не складываются.",
+        "retry"
+      ],
+      [
+        "Бортжурнал",
+        "Записывай сюда свои открытия. Можно добавить фото работы или видео опыта. В конце полёта записи помогут составить рассказ для друзей.",
+        "book"
+      ]
+    ],
+    "activity": {
+      "prompt": "Расставь шаги по порядку. Что мы делаем сначала?",
+      "cats": [
+        "1-й шаг",
+        "2-й шаг",
+        "3-й шаг",
+        "4-й шаг"
+      ],
+      "items": [
+        "Выполнить практическое задание",
+        "Изучить карточки",
+        "Пройти тест",
+        "Потренироваться с Геликом"
+      ],
+      "keys": [
+        2,
+        0,
+        3,
+        1
+      ]
+    },
+    "practice": "Назови экипаж. Закончи фразы «О космосе я уже знаю…» и «Я хочу узнать…». В конце путешествия мы вернёмся к этой записи.",
+    "quiz": [
+      [
+        "Что даёт одну искру?",
+        [
+          "Запись в журнале",
+          "Верный ответ в тесте",
+          "Прочитанная карточка"
+        ],
+        1,
+        "Каждый верный ответ в тесте даёт одну искру."
+      ],
+      [
+        "У тебя три искры из четырёх. Что уже можно сделать?",
+        [
+          "Только повторить тест",
+          "Только вернуться к тренировке",
+          "Лететь дальше"
+        ],
+        2,
+        "Для перелёта достаточно трёх искр."
+      ],
+      [
+        "За одну тему получено сначала две искры, затем четыре. Сколько сохранится?",
+        [
+          "Четыре",
+          "Шесть",
+          "Две"
+        ],
+        0,
+        "Компьютер выбирает лучшую попытку."
+      ],
+      [
+        "Где искать свои записи о полёте?",
+        [
+          "На карте",
+          "В бортжурнале",
+          "В результатах теста"
+        ],
+        1,
+        "Бортжурнал хранит наблюдения экипажа."
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Звёзды и Солнце",
+    "short": "Звёзды и Солнце",
+    "planet": "sun",
+    "time": "12–15 мин",
+    "goal": "Узнаем, почему видны звёзды и планеты, и найдём Землю на схеме.",
+    "story": "Ура, двигатель заработал! Мы покинули Землю и направились к Солнцу. Начнём с него, ведь именно вокруг этой звезды движутся все планеты. Но прежде чем лететь дальше, нужно восстановить карту маршрута: выяснить, что такое звёзды, и расставить восемь планет в правильном порядке. Солнце будем изучать только с безопасного расстояния. Когда карта будет готова и компьютер проверит наши знания, отправимся к первой планете!",
+    "facts": [
+      [
+        "Что такое звезда?",
+        "Звезда — огромный шар очень горячего газа. Она сама излучает свет и тепло. Издалека даже большая звезда кажется нам крошечной точкой.",
+        "farstar"
+      ],
+      [
+        "О чём говорит цвет?",
+        "Цвет звезды зависит от температуры её поверхности. Красные звёзды холоднее жёлтых, жёлтые холоднее белых, а самые горячие из этих четырёх — голубые. Даже красные звёзды очень горячие!",
+        "colors"
+      ],
+      [
+        "Большая Медведица",
+        "Люди мысленно соединяли звёзды линиями и видели знакомые фигуры. Семь ярких звёзд в созвездии Большой Медведицы образуют Большой Ковш. Найди четыре звезды чаши и три звезды ручки.",
+        "bear"
+      ],
+      [
+        "Наша ближайшая звезда",
+        "Солнце кажется нам таким большим и ярким, потому что оно гораздо ближе к Земле, чем другие звёзды. Днём солнечный свет делает небо таким ярким, что остальные звёзды трудно разглядеть.",
+        "sun"
+      ],
+      [
+        "Свет, тепло и вода",
+        "Солнечный свет помогает растениям расти. Солнце согревает Землю, и во многих местах вода остаётся жидкой. Она течёт в реках, её можно налить в стакан. Если вода замёрзнет, получится твёрдый лёд.",
+        "water"
+      ],
+      [
+        "Почему планеты светятся?",
+        "Звёзды сами излучают свет. А почему мы видим планеты? Вспомни солнечный зайчик от зеркальца. Зеркало отражает свет. Так и поверхность или облака планеты отражают свет её звезды.",
+        "reflect"
+      ],
+      [
+        "Что такое орбита?",
+        "Солнце и все тела, которые движутся вокруг него, образуют Солнечную систему. Путь планеты вокруг Солнца называют орбитой. Притяжение Солнца удерживает планету на этом пути.",
+        "orbit"
+      ],
+      [
+        "Восемь планет",
+        "Проследи путь от Солнца по номерам. Земля — третья. Какие планеты находятся по соседству с ней?",
+        "system"
+      ]
+    ],
+    "activity": {
+      "prompt": "Разбери записи Гелика. К какой группе относится каждое описание?",
+      "cats": [
+        "Звёзды",
+        "Планеты Солнечной системы"
+      ],
+      "items": [
+        "Сами излучают видимый свет",
+        "Отражают свет Солнца",
+        "К ним относится Земля",
+        "К ним относится Солнце",
+        "Огромные шары раскалённого газа, которые светят сами",
+        "Облетают Солнце по своим орбитам"
+      ],
+      "keys": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "practice": "Выбери на звёздном поле несколько точек по очереди. Представь, что получилось, и придумай название фигуре. Запиши, на что она похожа. Можно нарисовать её на бумаге.",
+    "quiz": [
+      [
+        "Почему Солнце кажется крупнее остальных звёзд?",
+        [
+          "Оно горячее всех",
+          "Оно ближе к нам",
+          "Оно больше всех"
+        ],
+        1,
+        "Близкие предметы кажутся крупнее далёких."
+      ],
+      [
+        "У какой звезды поверхность горячее?",
+        [
+          "У красной",
+          "У жёлтой",
+          "У голубой"
+        ],
+        2,
+        "Из этих трёх горячее всего голубая звезда."
+      ],
+      [
+        "Что помогает растениям расти на Земле?",
+        [
+          "Солнечный свет",
+          "Свет лунного серпа ночью",
+          "Тень Земли"
+        ],
+        0,
+        "Растения используют солнечный свет для роста."
+      ],
+      [
+        "Кто находится между Венерой и Марсом?",
+        [
+          "Меркурий",
+          "Земля",
+          "Юпитер"
+        ],
+        1,
+        "Земля третья, между второй и четвёртой планетами."
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Меркурий — ближе всех к Солнцу",
+    "short": "Меркурий",
+    "planet": "mercury",
+    "time": "10–12 мин",
+    "goal": "Узнаем, откуда взялись кратеры и почему ночью так холодно.",
+    "story": "Маршрут восстановлен, и «Искорка» доставила нас к Меркурию. Вглядываюсь в экран: поверхность испещрена круглыми углублениями, а компьютер показывает, что на освещённой стороне и в тени совсем разные температуры. Почему так происходит? Давай выясним, откуда взялись кратеры и как устроен этот маленький мир. Добавим сведения в наш бортжурнал и подготовим корабль к полёту на Венеру.",
+    "facts": [
+      [
+        "Первая и самая маленькая",
+        "Меркурий ближе всех планет к Солнцу. Он самый маленький из восьми планет. Следом за ним идут Венера, Земля и Марс.",
+        "neighbors"
+      ],
+      [
+        "Что под ногами?",
+        "Представь, что космический аппарат опустился на Меркурий. Под ним твёрдый грунт и камни. Такая поверхность есть и у Венеры, Земли и Марса. Эти четыре планеты называют планетами земной группы.",
+        "rock"
+      ],
+      [
+        "Кратеры",
+        "На Меркурии много круглых углублений с приподнятыми краями. Это кратеры. Многие появились при ударах космических камней о поверхность планеты.",
+        "crater"
+      ],
+      [
+        "От жары до холода",
+        "Атмосфера — оболочка из газов вокруг планеты. Она помогает удерживать тепло. У Меркурия эта оболочка очень тонкая. Днём Солнце сильно нагревает камни, а ночью они теряют тепло и остывают.",
+        "mercury"
+      ],
+      [
+        "Год короче лета",
+        "Год — время одного оборота вокруг Солнца. Земле на это нужно примерно 365 суток, а Меркурию — всего 88. В июне, июле и августе вместе 92 дня. За одно лето на каникулах успевает пройти целый год на Меркурии!",
+        "year"
+      ],
+      [
+        "Есть ли у Меркурия луна?",
+        "Луна движется вокруг Земли. Такой природный спутник называют естественным. У Меркурия естественных спутников нет.",
+        "moon"
+      ]
+    ],
+    "activity": {
+      "prompt": "На рисунках одно и то же место. Подбери к каждому времени суток подходящие описания.",
+      "cats": [
+        "День",
+        "Ночь"
+      ],
+      "items": [
+        "Солнце освещает камни",
+        "Поверхность в тени",
+        "Камни отдают тепло и остывают",
+        "Поверхность нагревается"
+      ],
+      "keys": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "practice": "Сделай из пластилина ровную площадку. Слегка прижми к ней шарик и убери его. Рядом надави сильнее. Сравни глубину следов. На что они похожи? Как возникли похожие углубления на Меркурии?",
+    "quiz": [
+      [
+        "Какое место занимает Меркурий по размеру среди восьми планет?",
+        [
+          "Самый маленький",
+          "Самый большой",
+          "Второй по размеру"
+        ],
+        0,
+        "Все семь других планет крупнее."
+      ],
+      [
+        "Как называется углубление после удара камня о планету?",
+        [
+          "Орбита",
+          "Кратер",
+          "Русло"
+        ],
+        1,
+        "Удар оставляет округлую впадину — кратер."
+      ],
+      [
+        "Что делает Меркурий за 88 земных суток?",
+        [
+          "Дважды облетает Солнце",
+          "Проходит половину орбиты",
+          "Один раз облетает Солнце"
+        ],
+        2,
+        "Один оборот вокруг Солнца — один год."
+      ],
+      [
+        "Чем Меркурий отличается от Земли?",
+        [
+          "У него нет естественных спутников",
+          "Он дальше от Солнца",
+          "Он больше Земли"
+        ],
+        0,
+        "У Земли есть Луна, а у Меркурия спутников нет."
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Венера — самая горячая планета",
+    "short": "Венера",
+    "planet": "venus",
+    "time": "10–12 мин",
+    "goal": "Сравним Венеру с Землёй и Меркурием.",
+    "story": "Мы оставили Меркурий позади. В иллюминаторе показалась Венера — планета, окутанная густыми облаками. Странно: она дальше от Солнца, но приборы показывают ещё более высокую температуру! Помоги разобраться в этой загадке. Сравним Венеру с твоей родной Землёй и узнаем, почему похожие по размеру планеты могут быть такими разными. Следующая остановка — Земля и Луна.",
+    "facts": [
+      [
+        "Соседка Земли",
+        "Венера расположена между Меркурием и Землёй. Она немного меньше Земли. У обеих планет есть твёрдая поверхность. У Земли один естественный спутник, а у Венеры их нет.",
+        "inner"
+      ],
+      [
+        "Почему Венера яркая?",
+        "Густые облака Венеры отражают много солнечного света. Поэтому мы видим Венеру как яркую точку на небе перед восходом Солнца или после заката.",
+        "evening"
+      ],
+      [
+        "Где жарче всего?",
+        "Меркурий ближе к Солнцу, но Венера горячее. Её плотная атмосфера хорошо удерживает тепло даже ночью. Венера — самая горячая планета Солнечной системы.",
+        "heat"
+      ],
+      [
+        "Под облаками",
+        "Из космоса густые облака мешают рассмотреть поверхность Венеры. Под ними есть горы, равнины и вулканы. Для привычной нам земной жизни там слишком жарко.",
+        "venus"
+      ]
+    ],
+    "activity": {
+      "prompt": "Помоги Гелику отличить две ближайшие к Солнцу планеты.",
+      "cats": [
+        "Меркурий",
+        "Венера"
+      ],
+      "items": [
+        "Плотная атмосфера",
+        "Ближе всех к Солнцу",
+        "Сильно остывает ночью",
+        "Самая горячая планета",
+        "Самая маленькая планета",
+        "Вторая от Солнца"
+      ],
+      "keys": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "practice": "Заполни таблицу. Затем назови в журнале одно сходство и два различия между Венерой и Землёй.",
+    "quiz": [
+      [
+        "Кто соседи Венеры по порядку от Солнца?",
+        [
+          "Земля и Марс",
+          "Меркурий и Земля",
+          "Марс и Юпитер"
+        ],
+        1,
+        "Венера вторая, между первой и третьей планетами."
+      ],
+      [
+        "Почему Венера так ярко видна?",
+        [
+          "Облака отражают солнечный свет",
+          "Она ближе всех к Солнцу",
+          "Её горы светятся сами"
+        ],
+        0,
+        "Часть света от облаков Венеры попадает к нам."
+      ],
+      [
+        "Почему Венера горячее Меркурия?",
+        [
+          "Она больше по размеру",
+          "Она ближе к Солнцу",
+          "Её атмосфера лучше удерживает тепло"
+        ],
+        2,
+        "Плотная оболочка из газов мешает теплу уходить."
+      ],
+      [
+        "Что мешает рассмотреть поверхность Венеры из космоса?",
+        [
+          "Высокие горы",
+          "Густые облака",
+          "Глубокие кратеры"
+        ],
+        1,
+        "Облака скрывают и горы, и равнины."
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Земля и её спутник Луна",
+    "short": "Земля и Луна",
+    "planet": "earth",
+    "time": "12–15 мин",
+    "goal": "Объясним смену дня и ночи, времён года и фаз Луны.",
+    "story": "Смотри, напарник, внизу твоя родная Земля! Мы пока не заканчиваем экспедицию, а остановимся здесь для наблюдений. После раскалённой Венеры особенно интересно узнать, почему на Земле есть условия для жизни. А рядом её верная спутница, Луна: я хочу понять, отчего она выглядит то круглой, то похожей на тонкий серп. Исследуем обе, запишем открытия и продолжим путь к Марсу.",
+    "facts": [
+      [
+        "Наш дом",
+        "Земля — третья планета от Солнца. Здесь есть воздух и жидкая вода. Такую воду можно пить, если она чистая, или переливать из чашки в чашку. В ручьях она течёт, а зимой может превратиться в лёд.",
+        "water"
+      ],
+      [
+        "Что значит «подходящая температура»?",
+        "Представь пруд. Если он промёрзнет до дна, рыбам будет негде плавать. В очень горячей воде они тоже погибнут. Во многих местах Земли вода остаётся жидкой, а тепла хватает для жизни растений и животных.",
+        "earth"
+      ],
+      [
+        "Откуда берутся день и ночь?",
+        "Мысленная линия через центр Земли от Северного полюса до Южного называется осью. Земля поворачивается вокруг неё за сутки — примерно 24 часа. На освещённой стороне день, на тёмной — ночь.",
+        "day"
+      ],
+      [
+        "Почему меняются времена года?",
+        "Земля облетает Солнце за год — примерно за 365 суток. Её ось наклонена и всё время смотрит почти в одну сторону. Когда северная половина Земли наклонена к Солнцу, дни там длиннее, а лучи падают прямее. Земля сильнее прогревается, и наступает лето. На юге в это время зима. Через полгода Земля оказывается по другую сторону Солнца, и всё меняется местами.",
+        "seasons"
+      ],
+      [
+        "Естественный спутник",
+        "Луна движется вокруг Земли. Она возникла в природе, поэтому её называют естественным спутником. Спутники, которые люди строят и запускают в космос, называют искусственными.",
+        "moon"
+      ],
+      [
+        "Фазы Луны",
+        "Луна отражает свет Солнца. Обычно Солнце освещает половину лунного шара. Пока Луна движется вокруг нас, с Земли видна то большая, то меньшая часть освещённой половины. Так круг сменяется серпом. Эти изменения называют фазами Луны.",
+        "phases"
+      ]
+    ],
+    "activity": {
+      "prompt": "Подбери объяснение к каждому наблюдению.",
+      "cats": [
+        "Земля вращается вокруг оси",
+        "Земля завершила оборот вокруг Солнца",
+        "Земная ось наклонена, Земля движется вокруг Солнца",
+        "Луна движется вокруг Земли"
+      ],
+      "items": [
+        "Закончился земной год",
+        "День сменился ночью",
+        "Вместо круглой Луны виден серп",
+        "Лето сменяется другими временами года"
+      ],
+      "keys": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    "practice": "Прикрепи к мячу наклейку — это твой город. Посвети на мяч фонариком, удерживая его на месте. Медленно поворачивай мяч. Когда в городе день, а когда ночь? Что в опыте изображает Солнце? Не направляй свет в глаза.",
+    "quiz": [
+      [
+        "Где рыба сможет плавать?",
+        [
+          "В промёрзшем до дна пруду",
+          "В пруду с жидкой водой подходящей температуры",
+          "В пруду с очень горячей водой"
+        ],
+        1,
+        "Рыбам нужна жидкая вода подходящей температуры."
+      ],
+      [
+        "Сколько длится оборот Земли вокруг оси?",
+        [
+          "Примерно сутки",
+          "Примерно месяц",
+          "Примерно год"
+        ],
+        0,
+        "Полный оборот занимает около 24 часов."
+      ],
+      [
+        "На севере Земли лето. Какое время года на юге?",
+        [
+          "Весна",
+          "Осень",
+          "Зима"
+        ],
+        2,
+        "Когда север наклонён к Солнцу, юг получает меньше тепла."
+      ],
+      [
+        "Почему Луна иногда выглядит как серп?",
+        [
+          "Луна сжимается",
+          "Видна малая часть освещённой стороны",
+          "Земля каждый месяц отбрасывает на неё тень"
+        ],
+        1,
+        "При движении Луны меняется видимая нам часть освещённой половины."
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Марс — красная планета",
+    "short": "Марс",
+    "planet": "mars",
+    "time": "10–12 мин",
+    "goal": "Узнаем, какие следы воды ищут на Марсе.",
+    "story": "Земля и Луна остались за кормой, а впереди виднеется красноватая планета. Это Марс! Приборы обнаруживают на нём горы, каньоны и следы древней воды. Для изучения поверхности люди отправляют туда марсоходы. Представь, что мы можем спроектировать собственный исследовательский аппарат: какие приборы ему понадобятся? Разберёмся с Марсом, пополним записи и двинемся к планетам-гигантам.",
+    "facts": [
+      [
+        "Красная планета",
+        "Марс — четвёртая планета от Солнца. Он меньше Земли. В пыли Марса есть вещества, похожие на ржавчину. Из-за них поверхность выглядит красноватой.",
+        "mars"
+      ],
+      [
+        "Марсианский пейзаж",
+        "На Марсе есть равнины, глубокие ущелья и высокие горы. Здесь находится огромный вулкан Олимп. Иногда ветер поднимает с поверхности столько пыли, что начинается пыльная буря.",
+        "mountain"
+      ],
+      [
+        "Где вода?",
+        "На Марсе холодно. Сегодня там есть водяной лёд — замёрзшая вода. На снимках видны извилистые углубления, похожие на высохшие русла рек. Русло — путь, по которому течёт река. Возможно, здесь когда-то текла вода.",
+        "river"
+      ],
+      [
+        "Два спутника",
+        "Фобос и Деймос — два спутника Марса. Они меньше Луны и по форме напоминают неровные камни.",
+        "marsmoons"
+      ],
+      [
+        "Робот на колёсах",
+        "Марсоход ездит по поверхности Марса на колёсах. Камера фотографирует местность. Специальный прибор помогает узнать, из каких веществ состоят камни.",
+        "rover"
+      ]
+    ],
+    "activity": {
+      "prompt": "Выбери, что понадобится марсоходу для каждой задачи.",
+      "cats": [
+        "Камера",
+        "Колёса",
+        "Прибор для анализа камней"
+      ],
+      "items": [
+        "Узнать состав камня",
+        "Сфотографировать Олимп",
+        "Доехать до кратера"
+      ],
+      "keys": [
+        2,
+        0,
+        1
+      ]
+    },
+    "practice": "Нарисуй одно место на Марсе дважды. Сначала покажи, как здесь могла течь река. Затем изобрази, какой след остался после её высыхания. Что на втором рисунке помогло бы Гелику найти бывшую реку?",
+    "quiz": [
+      [
+        "Почему Марс красноватый?",
+        [
+          "Из-за цвета облаков",
+          "Из-за света вулканов",
+          "Из-за веществ в пыли, похожих на ржавчину"
+        ],
+        2,
+        "Красноватая пыль покрывает поверхность."
+      ],
+      [
+        "Что такое Олимп на Марсе?",
+        [
+          "Вулкан",
+          "Ущелье",
+          "Кратер"
+        ],
+        0,
+        "Олимп — огромная вулканическая гора."
+      ],
+      [
+        "Что указывает на древнюю реку?",
+        [
+          "Круглый кратер",
+          "Извилистое русло",
+          "Пыльная буря"
+        ],
+        1,
+        "По такому пути могла течь вода."
+      ],
+      [
+        "Сколько спутников у Марса?",
+        [
+          "Один",
+          "Два",
+          "Четыре"
+        ],
+        1,
+        "Вокруг Марса движутся Фобос и Деймос."
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Юпитер — крупнейшая планета",
+    "short": "Юпитер",
+    "planet": "jupiter",
+    "time": "10–12 мин",
+    "goal": "Рассмотрим облака Юпитера и познакомимся с тремя спутниками.",
+    "story": "Четыре каменистые планеты уже изучены. За главным поясом астероидов нас встречает настоящий великан — Юпитер! Его полосы и огромное красное пятно видны даже издалека. Привычной твёрдой поверхности здесь нет, поэтому будем наблюдать из космоса. Давай выясним, что скрывается за этими полосами, и познакомимся с удивительными спутниками Юпитера. Затем возьмём курс на Сатурн.",
+    "facts": [
+      [
+        "Великан",
+        "Юпитер — пятая и самая большая планета. Если выстроить Земли в ряд, поперёк Юпитера поместится примерно одиннадцать таких шаров.",
+        "size"
+      ],
+      [
+        "Газовый гигант",
+        "Юпитер состоит в основном из газов. У него нет привычной твёрдой поверхности, по которой можно было бы ездить. У Юпитера есть тонкие кольца.",
+        "jupiter"
+      ],
+      [
+        "Полосатые облака",
+        "Светлые и тёмные полосы Юпитера — широкие пояса облаков. Сильные ветры перемещают облака вдоль этих полос.",
+        "belts"
+      ],
+      [
+        "Большое Красное Пятно",
+        "Видишь красноватый овал? Это огромная буря. Внутри неё облака движутся по кругу. Учёные наблюдают за этой бурей уже много лет.",
+        "storm"
+      ],
+      [
+        "Три спутника Юпитера",
+        "На Ио много вулканов. Европа покрыта льдом, под которым может скрываться океан. Ганимед — самый большой спутник во всей Солнечной системе.",
+        "jmoons"
+      ]
+    ],
+    "activity": {
+      "prompt": "Куда отправим каждый аппарат?",
+      "cats": [
+        "Ио",
+        "Европа",
+        "Ганимед"
+      ],
+      "items": [
+        "Искать океан подо льдом",
+        "Изучить самый большой спутник Солнечной системы",
+        "Наблюдать вулканы"
+      ],
+      "keys": [
+        1,
+        2,
+        0
+      ]
+    },
+    "practice": "Восстанови снимок Юпитера. Выбери, как выглядят облака на планете и как они движутся внутри Большого Красного Пятна. Посмотри, как меняется рисунок.",
+    "quiz": [
+      [
+        "Какая планета самая большая?",
+        [
+          "Сатурн",
+          "Юпитер",
+          "Нептун"
+        ],
+        1,
+        "Поперёк Юпитера поместилось бы около одиннадцати Земель."
+      ],
+      [
+        "Почему марсоходу трудно найти дорогу на Юпитере?",
+        [
+          "Мешают спутники",
+          "Мешают кольца",
+          "Нет твёрдой поверхности для езды"
+        ],
+        2,
+        "Колёсам нужна твёрдая опора."
+      ],
+      [
+        "Что образует полосы Юпитера?",
+        [
+          "Пояса облаков",
+          "Гряды гор",
+          "Кольца льда"
+        ],
+        0,
+        "Ветры перемещают облака вдоль полос."
+      ],
+      [
+        "Что происходит в Большом Красном Пятне?",
+        [
+          "Извергается вулкан",
+          "Бушует буря",
+          "Проходит тень спутника"
+        ],
+        1,
+        "Облака в этой буре кружатся."
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Сатурн — планета с кольцами",
+    "short": "Сатурн",
+    "planet": "saturn",
+    "time": "10–12 мин",
+    "goal": "Разберёмся, как устроены кольца Сатурна.",
+    "story": "После встречи с Юпитером «Искорка» приблизилась к Сатурну. Взгляни на его сияющие кольца! Издалека они похожи на один сплошной обруч, но так ли это на самом деле? Исследуем их состав и узнаем, почему частицы остаются рядом с планетой. Ещё заглянем к её спутникам. Наша коллекция открытий растёт, а впереди уже ждёт необычный Уран.",
+    "facts": [
+      [
+        "Второй по размеру",
+        "Сатурн — шестая планета от Солнца. Только Юпитер больше него. Оба — газовые гиганты без привычной твёрдой поверхности.",
+        "giants"
+      ],
+      [
+        "Кольца вблизи",
+        "Издалека кольца кажутся сплошными. Вблизи мы увидели бы множество кусочков водяного льда. Это замёрзшая вода, как в кубиках льда из морозилки. Среди льдинок есть камни и пыль.",
+        "rings"
+      ],
+      [
+        "Как движутся льдинки?",
+        "Каждая частичка кольца летит по своей орбите вокруг Сатурна. Кольца есть у всех четырёх гигантов — Юпитера, Сатурна, Урана и Нептуна. У Сатурна они самые заметные.",
+        "saturn"
+      ],
+      [
+        "Спутники Сатурна",
+        "Титан — крупнейший спутник Сатурна. Его окружает плотная атмосфера. Энцелад покрыт льдом. Из трещин на нём вырываются струи водяного пара и частиц льда.",
+        "smoons"
+      ]
+    ],
+    "activity": {
+      "prompt": "Сравни двух газовых гигантов.",
+      "cats": [
+        "Только Юпитер",
+        "Только Сатурн",
+        "Оба гиганта"
+      ],
+      "items": [
+        "Есть кольца",
+        "Большое Красное Пятно",
+        "Спутник Титан",
+        "Самая большая планета",
+        "Самые заметные кольца",
+        "Есть спутники"
+      ],
+      "keys": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "practice": "Нарисуй Сатурн с кольцами. Рядом покажи кусочек кольца крупным планом. Отметь льдинки, пыль и камни. Стрелкой покажи путь льдинки вокруг планеты. Почему издалека кольца кажутся сплошными?",
+    "quiz": [
+      [
+        "Какая планета больше Сатурна?",
+        [
+          "Уран",
+          "Нептун",
+          "Юпитер"
+        ],
+        2,
+        "Сатурн занимает второе место после Юпитера."
+      ],
+      [
+        "Чего больше в кольцах Сатурна?",
+        [
+          "Кусочков замёрзшей воды",
+          "Камней",
+          "Пыли"
+        ],
+        0,
+        "Водяной лёд — это замёрзшая вода."
+      ],
+      [
+        "Вокруг чего движутся частицы колец Сатурна по своим небольшим орбитам?",
+        [
+          "Вокруг Титана",
+          "Вокруг Сатурна",
+          "Вокруг Энцелада"
+        ],
+        1,
+        "Каждая льдинка облетает Сатурн."
+      ],
+      [
+        "Какой спутник Сатурна окружён плотной атмосферой?",
+        [
+          "Энцелад",
+          "Европа",
+          "Титан"
+        ],
+        2,
+        "Титан — крупнейший спутник Сатурна с плотной атмосферой."
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Уран — планета, лежащая на боку",
+    "short": "Уран",
+    "planet": "uranus",
+    "time": "10–12 мин",
+    "goal": "Узнаем, почему Уран называют ледяным гигантом и как он вращается.",
+    "story": "Кольца Сатурна остались позади, и перед нами голубовато-зелёный Уран. Посмотри на схему его движения: он словно катится на боку! Помнишь, как мы изучали наклон земной оси? Теперь сравним его с наклоном оси Урана, чтобы понять, почему там такие необычные сезоны. Попробуем показать вращение с помощью модели. После проверки знаний полетим к Нептуну.",
+    "facts": [
+      [
+        "Далеко от Солнца",
+        "Уран — седьмая планета. Он гораздо дальше от Солнца, чем Земля, и получает меньше света и тепла. В верхних слоях его атмосферы очень холодно.",
+        "distance"
+      ],
+      [
+        "Откуда название «ледяной гигант»?",
+        "Учёные называют «льдами» несколько веществ, среди них воду и метан. Их много внутри Урана. Снаружи планету окружают холодные газы, а глубоко под ними очень жарко и всё сильно сжато. Вода там может быть горячей и текучей. Твёрдой ледяной корки у Урана нет.",
+        "inside"
+      ],
+      [
+        "Вращение на боку",
+        "У Земли ось слегка наклонена. У Урана она почти лежит в плоскости его пути вокруг Солнца. Представь два волчка на столе. Один стоит с небольшим наклоном, а второй почти лежит на боку.",
+        "tilt"
+      ],
+      [
+        "Долгий полярный день",
+        "Когда один полюс Урана повёрнут к Солнцу, он может оставаться на свету много земных лет подряд. В это же время на другом полюсе длится ночь.",
+        "pole"
+      ],
+      [
+        "Цвет и кольца",
+        "В атмосфере Урана есть газ метан. Он поглощает часть красного света, и планета кажется голубовато-зелёной. Вокруг Урана есть тонкие кольца.",
+        "uranus"
+      ]
+    ],
+    "activity": {
+      "prompt": "Настрой оси двух планет. Выбери положение оси и запусти модель.",
+      "cats": [
+        "Слегка наклонена",
+        "Почти горизонтальна"
+      ],
+      "items": [
+        "Ось Земли",
+        "Ось Урана"
+      ],
+      "keys": [
+        0,
+        1
+      ]
+    },
+    "practice": "Нарисуй голубовато-зелёный Уран. Покажи его ось и тонкие кольца, как на схеме. Добавь Солнце и стрелку от него к планете. Какой полюс на твоём рисунке освещён? Почему день там может длиться годами?",
+    "quiz": [
+      [
+        "К какой группе относится Уран?",
+        [
+          "Газовые гиганты",
+          "Ледяные гиганты",
+          "Планеты земной группы"
+        ],
+        1,
+        "Название связано с составом глубоких слоёв."
+      ],
+      [
+        "Почему Уран получает меньше тепла от Солнца, чем Земля?",
+        [
+          "Из-за наклона оси",
+          "Из-за колец",
+          "Из-за большого расстояния до Солнца"
+        ],
+        2,
+        "Чем дальше от Солнца, тем меньше света и тепла получает каждый участок."
+      ],
+      [
+        "Какое вещество влияет на цвет Урана?",
+        [
+          "Метан",
+          "Лёд колец",
+          "Каменная пыль"
+        ],
+        0,
+        "Метан поглощает часть красного света."
+      ],
+      [
+        "Почему день на полюсе Урана может длиться годами?",
+        [
+          "Из-за размера планеты",
+          "Из-за наклона оси",
+          "Из-за метана"
+        ],
+        1,
+        "Полюс долго остаётся повёрнутым к Солнцу."
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Нептун — планета сильных ветров",
+    "short": "Нептун",
+    "planet": "neptune",
+    "time": "10–12 мин",
+    "goal": "Сравним два ледяных гиганта и продолжительность года на планетах.",
+    "story": "Мы добрались до Нептуна — последней из восьми планет нашего маршрута. Солнце отсюда кажется совсем далёким. По данным приборов, в атмосфере Нептуна дуют мощные ветры, а год длится гораздо дольше земного. Давай выясним, насколько, и познакомимся с его спутником Тритоном. Все большие планеты почти изучены, но в наших записях пока не хватает ещё нескольких удивительных объектов.",
+    "facts": [
+      [
+        "Крайняя из восьми",
+        "Нептун — восьмая и самая далёкая от Солнца планета. Он идёт после Урана. Оба относятся к ледяным гигантам.",
+        "neptune"
+      ],
+      [
+        "Как выглядит Нептун?",
+        "Нептун кажется нам светло-голубым, с лёгким зеленоватым оттенком. Он чуть синее Урана. В его холодной атмосфере тоже есть метан, который поглощает часть красного света.",
+        "twins"
+      ],
+      [
+        "Быстрые ветры",
+        "На Нептуне дуют самые быстрые ветры среди планет Солнечной системы. Иногда там появляются тёмные пятна. Это огромные бури, в которых облака движутся по кругу.",
+        "wind"
+      ],
+      [
+        "Самый долгий год",
+        "Пока Нептун один раз облетает Солнце, Земля успевает сделать примерно 165 оборотов. Один год на Нептуне длится около 165 земных лет.",
+        "calendar"
+      ],
+      [
+        "Тритон",
+        "Тритон — крупнейший спутник Нептуна. Он движется вокруг планеты в сторону, противоположную её вращению. Представь, что ты крутишь мяч вправо, а игрушечный спутник ведёшь вокруг него влево.",
+        "triton"
+      ]
+    ],
+    "activity": {
+      "prompt": "Сравни два ледяных гиганта.",
+      "cats": [
+        "Уран",
+        "Нептун",
+        "Обе планеты"
+      ],
+      "items": [
+        "Вращается словно на боку",
+        "Есть метан в атмосфере",
+        "Самые быстрые ветры",
+        "Спутник Тритон",
+        "Далеко от Солнца",
+        "Седьмая планета"
+      ],
+      "keys": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    "practice": "Подбери продолжительность года для каждой планеты. Затем расположи планеты от самого короткого года к самому длинному. Где чаще наступал бы Новый год? Объясни почему.",
+    "quiz": [
+      [
+        "Какая планета идёт перед Нептуном от Солнца?",
+        [
+          "Сатурн",
+          "Уран",
+          "Юпитер"
+        ],
+        1,
+        "Уран седьмой, Нептун восьмой."
+      ],
+      [
+        "Чем особенно известен Нептун?",
+        [
+          "Самыми быстрыми ветрами",
+          "Самой горячей поверхностью",
+          "Самыми яркими кольцами"
+        ],
+        0,
+        "По скорости ветра Нептун опережает другие планеты."
+      ],
+      [
+        "Сколько раз Земля облетит Солнце за один год Нептуна?",
+        [
+          "Около 88",
+          "Около 11",
+          "Около 165"
+        ],
+        2,
+        "Одному обороту Нептуна соответствуют примерно 165 земных лет."
+      ],
+      [
+        "Как движется Тритон вокруг Нептуна?",
+        [
+          "В сторону вращения Нептуна",
+          "Против вращения Нептуна",
+          "Остаётся над одним местом"
+        ],
+        1,
+        "Направления движения спутника и вращения планеты противоположны."
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Плутон и карликовые планеты",
+    "short": "Плутон и другие",
+    "planet": "pluto",
+    "time": "10–12 мин",
+    "goal": "Узнаем, почему Плутон относят к карликовым планетам.",
+    "story": "Все восемь планет теперь есть в нашем бортжурнале! Но Солнечная система ими не заканчивается. За орбитой Нептуна мы отправимся к Плутону, холодному миру со светлой областью в форме сердца. Почему его называют карликовой планетой? Сравним его размеры с Землёй и Луной, узнаем о других карликовых планетах. А на обратном пути нам останется исследовать малые космические тела.",
+    "facts": [
+      [
+        "Что объединяет планеты?",
+        "Земля и Плутон похожи на шары и движутся вокруг Солнца. Но важно ещё и то, что происходит рядом с их орбитами. За долгое время притяжение Земли отодвинуло с её пути многие другие тела или притянуло их к ней.",
+        "orbit"
+      ],
+      [
+        "Почему Плутон перестали считать девятой планетой?",
+        "За Нептуном нашли много ледяных тел. Плутон делит с ними свою область и не смог своим притяжением расчистить её так, как восемь планет. Поэтому учёные отнесли его к карликовым планетам. Одного маленького размера для этого было бы мало.",
+        "belt"
+      ],
+      [
+        "Ледяное сердце",
+        "На далёком Плутоне очень холодно. Среди ледяных гор и равнин видна большая светлая область, похожая на сердце.",
+        "pluto"
+      ],
+      [
+        "Меньше Луны",
+        "Земля больше Луны, а Луна больше Плутона. У самого Плутона тоже есть спутники. Самый большой из них — Харон.",
+        "sizes"
+      ],
+      [
+        "Соседи Плутона",
+        "Эрида тоже относится к карликовым планетам и движется далеко за Нептуном. А Церера — карликовая планета между Марсом и Юпитером.",
+        "ceres"
+      ]
+    ],
+    "activity": {
+      "prompt": "Распредели названия по группам.",
+      "cats": [
+        "Планеты",
+        "Карликовые планеты",
+        "Спутники"
+      ],
+      "items": [
+        "Земля",
+        "Харон",
+        "Церера",
+        "Луна",
+        "Марс",
+        "Эрида",
+        "Тритон",
+        "Плутон",
+        "Юпитер"
+      ],
+      "keys": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    "practice": "Определи три космических тела по размеру. Выбери название для каждого и посмотри, как изменится рисунок. Может ли спутник быть крупнее карликовой планеты? Приведи пример из модели.",
+    "quiz": [
+      [
+        "Почему Плутон отнесли к карликовым планетам?",
+        [
+          "Только из-за размера",
+          "Он делит область орбиты со многими другими телами и не расчистил её",
+          "Только из-за расстояния до Солнца"
+        ],
+        1,
+        "Притяжение Плутона не позволило ему расчистить окрестности своей орбиты."
+      ],
+      [
+        "Что напоминает светлая область Плутона?",
+        [
+          "Ковш",
+          "Кольцо",
+          "Сердце"
+        ],
+        2,
+        "Среди ледяных равнин выделяется светлое сердце."
+      ],
+      [
+        "Крупнейший спутник Плутона — это…",
+        [
+          "Харон",
+          "Тритон",
+          "Титан"
+        ],
+        0,
+        "Харон движется вокруг Плутона."
+      ],
+      [
+        "Какая карликовая планета находится между Марсом и Юпитером?",
+        [
+          "Эрида",
+          "Церера",
+          "Плутон"
+        ],
+        1,
+        "Церера находится ближе к Солнцу, чем Плутон и Эрида."
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Астероиды, кометы, метеоры и метеориты",
+    "short": "Малые космические тела",
+    "planet": "asteroid",
+    "emoji": "☄",
+    "time": "12–15 мин",
+    "goal": "Научимся различать малые тела и объясним, куда направлен хвост кометы.",
+    "story": "Последняя исследовательская остановка! На обратном пути к Земле изучим небольшие каменистые и ледяные тела. Среди них есть каменистые астероиды и кометы, которые при приближении к Солнцу образуют хвосты. А некоторые крошечные тела оставляют яркий след в земной атмосфере. Помоги мне разобраться, чем астероиды, кометы, метеороиды, метеоры и метеориты отличаются друг от друга. Это последняя недостающая часть наших записей. Соберём искры на полёт домой и проверим, всё ли мы запомнили за экспедицию!",
+    "facts": [
+      [
+        "Астероиды",
+        "Астероиды — тела из камня или металла, которые движутся вокруг Солнца. Многие из них похожи на огромные неровные камни.",
+        "rock"
+      ],
+      [
+        "Пояс астероидов",
+        "Между орбитами Марса и Юпитера находится главный пояс астероидов. Даже здесь расстояния между соседними астероидами обычно очень велики.",
+        "ceres"
+      ],
+      [
+        "Кометы",
+        "В кометах есть лёд, пыль и кусочки камня. Вблизи Солнца комета нагревается, из неё вырываются газ и пыль. Появляется хвост. Обычно чем ближе комета к Солнцу, тем заметнее хвост.",
+        "comet"
+      ],
+      [
+        "Куда смотрит хвост?",
+        "Хвост кометы направлен в основном от Солнца. Когда комета удаляется от Солнца, хвост может оказаться впереди неё.",
+        "tails"
+      ],
+      [
+        "Метеороид",
+        "От астероида или кометы может отделиться маленький обломок. Пока он летит в космосе, его называют метеороидом.",
+        "meteor0"
+      ],
+      [
+        "Метеор",
+        "Когда обломок на большой скорости влетает в атмосферу Земли, мы можем увидеть яркую полоску света. Это метеор. Иногда его называют падающей звездой.",
+        "meteor1"
+      ],
+      [
+        "Метеорит",
+        "Если часть обломка долетела до поверхности Земли, найденный на земле камень называют метеоритом.",
+        "meteor2"
+      ]
+    ],
+    "activity": {
+      "prompt": "Подпиши три наблюдения Гелика.",
+      "cats": [
+        "Метеороид",
+        "Метеор",
+        "Метеорит"
+      ],
+      "items": [
+        "Светящаяся полоска в атмосфере",
+        "Обломок на земле",
+        "Маленький камень в космосе"
+      ],
+      "keys": [
+        1,
+        2,
+        0
+      ]
+    },
+    "practice": "Для каждого положения кометы выбери направление хвоста. Где он будет заметнее всего? Объясни, как Солнце влияет на комету.",
+    "quiz": [
+      [
+        "Где находится главный пояс астероидов?",
+        [
+          "Между Землёй и Марсом",
+          "Между Марсом и Юпитером",
+          "Между Юпитером и Сатурном"
+        ],
+        1,
+        "Он расположен между четвёртой и пятой планетами."
+      ],
+      [
+        "Что входит в состав кометы?",
+        [
+          "Лёд, пыль и камешки",
+          "Только камень и металл",
+          "Только газы"
+        ],
+        0,
+        "При нагревании лёд превращается в газ и освобождает пыль."
+      ],
+      [
+        "Как называется яркая полоска при входе обломка в атмосферу?",
+        [
+          "Метеороид",
+          "Метеорит",
+          "Метеор"
+        ],
+        2,
+        "Метеором называют само световое явление."
+      ],
+      [
+        "Когда обломок можно назвать метеоритом?",
+        [
+          "Когда он отделился от астероида",
+          "Когда он достиг Земли и упал на поверхность",
+          "Когда только появился след в небе"
+        ],
+        1,
+        "До земли долетает лишь часть обломков."
+      ]
+    ]
+  }
+];
+const FINAL_QUIZ = [
+  [
+    "Одно тело светит само, другое облетает его и отражает свет. Что это может быть?",
+    [
+      "Планета и спутник",
+      "Звезда и планета",
+      "Две планеты"
+    ],
+    1,
+    "Звезда освещает планету.",
+    [
+      1
+    ]
+  ],
+  [
+    "Почему днём трудно увидеть звёзды?",
+    [
+      "Они остывают",
+      "Их закрывает Луна",
+      "Солнце ярко освещает небо"
+    ],
+    2,
+    "Далёкие звёзды теряются на светлом небе.",
+    [
+      1
+    ]
+  ],
+  [
+    "Как расположены первые четыре планеты от Солнца?",
+    [
+      "Меркурий, Венера, Земля, Марс",
+      "Венера, Меркурий, Земля, Марс",
+      "Меркурий, Земля, Венера, Марс"
+    ],
+    0,
+    "Венера вторая, Земля третья.",
+    [
+      1
+    ]
+  ],
+  [
+    "На какой планете год короче трёх летних месяцев, а ночи очень холодные?",
+    [
+      "Венера",
+      "Меркурий",
+      "Марс"
+    ],
+    1,
+    "Год Меркурия длится 88 земных суток.",
+    [
+      2
+    ]
+  ],
+  [
+    "Почему на Венере жарче, чем на Меркурии?",
+    [
+      "Она больше",
+      "Она ближе к Солнцу",
+      "Плотная атмосфера удерживает тепло"
+    ],
+    2,
+    "У Меркурия оболочка из газов очень тонкая.",
+    [
+      3
+    ]
+  ],
+  [
+    "В городе настала ночь. Какое движение привело к этому?",
+    [
+      "Поворот Земли вокруг оси",
+      "Облёт Солнца Землёй за год",
+      "Движение Луны вокруг Земли"
+    ],
+    0,
+    "Город оказался на теневой стороне Земли.",
+    [
+      4
+    ]
+  ],
+  [
+    "Почему через некоторое время вместо полной Луны виден серп?",
+    [
+      "Изменилось время года",
+      "Луна переместилась, и мы видим меньше её освещённой стороны",
+      "Изменился размер Луны"
+    ],
+    1,
+    "Фазы связаны с движением Луны вокруг Земли.",
+    [
+      4
+    ]
+  ],
+  [
+    "Марсоход снял извилистое сухое русло. Что можно предположить?",
+    [
+      "Здесь упал большой камень",
+      "Здесь точно росли деревья",
+      "Здесь могла течь вода"
+    ],
+    2,
+    "Русло похоже на след реки.",
+    [
+      5
+    ]
+  ],
+  [
+    "Где для колёс аппарата есть твёрдая каменистая поверхность?",
+    [
+      "Юпитер",
+      "Меркурий",
+      "Сатурн"
+    ],
+    1,
+    "Меркурий относится к планетам земной группы.",
+    [
+      2
+    ]
+  ],
+  [
+    "Что объединяет Красное Пятно Юпитера и тёмные пятна Нептуна?",
+    [
+      "Это бури",
+      "Это кратеры",
+      "Это горы"
+    ],
+    0,
+    "В обоих случаях облака движутся по кругу.",
+    [
+      6
+    ]
+  ],
+  [
+    "Что увидим вблизи колец Сатурна?",
+    [
+      "Сплошные диски",
+      "Полосы облаков",
+      "Отдельные частицы на орбитах"
+    ],
+    2,
+    "Большинство частиц — льдинки.",
+    [
+      7
+    ]
+  ],
+  [
+    "Как отличить Уран от Нептуна?",
+    [
+      "По наличию метана",
+      "По вращению почти на боку",
+      "По наличию колец"
+    ],
+    1,
+    "У Урана особенно сильно наклонена ось.",
+    [
+      8
+    ]
+  ],
+  [
+    "Какая пара состоит из планеты и её собственного спутника?",
+    [
+      "Земля и Луна",
+      "Нептун и Харон",
+      "Марс и Титан"
+    ],
+    0,
+    "Харон — спутник Плутона, Титан — Сатурна.",
+    [
+      4
+    ]
+  ],
+  [
+    "Что из перечисленного относится к карликовым планетам?",
+    [
+      "Тритон",
+      "Ганимед",
+      "Церера"
+    ],
+    2,
+    "Тритон и Ганимед — спутники.",
+    [
+      10
+    ]
+  ],
+  [
+    "Найден обломок космического камня, упавший на Землю. Что это?",
+    [
+      "Метеор",
+      "Метеорит",
+      "Метеороид"
+    ],
+    1,
+    "Метеорит — долетевший до поверхности обломок.",
+    [
+      11
+    ]
+  ]
+];
+
+;
+// Заключительный блок: итоговый контроль, рефлексия, сертификат.
+// Баллы викторины отделены от искр за уроки.
+const FINAL_PASS = 12;
+const FINAL_TOTAL = FINAL_QUIZ.length;
+const FINAL_STAGES = [
+  {page:"final", title:"Итоговая викторина", subtitle:"15 вопросов · 12 для зачёта", icon:"★"},
+  {page:"reflection", title:"Рассказ землянам", subtitle:"Творческое задание и рефлексия", icon:"✎"},
+  {page:"certificate", title:"Сертификат", subtitle:"Именная награда", icon:"✦"}
+];
+function blankFinal(){return {best:null, attempts:0, review:[], reflection:null, certificate:null};}
+function finalOpen(){return adult || LESSONS.every(l=>isDone(l.id));}
+function finalPassed(){return finalOpen() && state.final.best !== null && state.final.best >= FINAL_PASS;}
+function reflectionDone(){return finalPassed() && !!state.final.reflection?.report?.trim();}
+function certificateDone(){return reflectionDone() && !!state.final.certificate?.name?.trim();}
+function stageOpen(page){if(adult)return true;return page==="final"?finalOpen():page==="reflection"?finalPassed():reflectionDone();}
+function stageDone(page){return page==="final"?finalPassed():page==="reflection"?reflectionDone():certificateDone();}
+function nextFinal(){return !finalPassed()?"final":!reflectionDone()?"reflection":"certificate";}
+function stageStatus(page){return stageDone(page)?"Пройдено":stageOpen(page)?"Доступно":"Закрыто";}
+function stageMarkup(s,side=false,active=""){
+  const open=stageOpen(s.page), done=stageDone(s.page);
+  const cls=(side?"side-item":"mission")+(done?" done":"")+(!open?" locked":"")+(active===s.page?" active":"");
+  const content=side?'<span>'+s.icon+'</span><span>'+s.title+'</span><span class="status">'+(done?"✓":open?"→":"🔒")+'</span>':'<span class="orb final-orb" aria-hidden="true">'+s.icon+'</span><span class="mission-name">'+s.title+'<small>'+s.subtitle+'</small></span><span class="badge '+(done?"done":open?"open":"")+'">'+stageStatus(s.page)+'</span>';
+  return open?'<a class="'+cls+'" href="#'+s.page+'" '+(active===s.page?'aria-current="page"':'')+'>'+content+'</a>':'<div class="'+cls+'">'+content+'</div>';
+}
+function finalModule(){
+  return '<section class="module final-module"><div class="module-header"><span class="module-number">6</span><h3>Возвращение на Землю</h3></div>'+FINAL_STAGES.map(s=>stageMarkup(s)).join("")+'</section>';
+}
+function finalGate(page){
+  if(stageOpen(page))return true;
+  const target=!finalOpen()?"map":!finalPassed()?"final":"reflection";
+  main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><section class="card"><h2>🔒 Этот этап пока закрыт</h2><p>'+(!finalOpen()?"Пройди все 12 остановок, чтобы открыть заключительный модуль.":!finalPassed()?"Сначала успешно пройди итоговую викторину.":"Сначала заполни рассказ о путешествии.")+'</p><a class="btn" href="#'+target+'">Продолжить путешествие →</a></section>';
+  return false;
+}
+function recordFinal(answers){
+  if(!finalOpen() || !Array.isArray(answers) || answers.length!==FINAL_TOTAL || answers.some((a,i)=>!Number.isInteger(a)||a<0||a>=FINAL_QUIZ[i][1].length))return null;
+  const mistakes=FINAL_QUIZ.map((q,i)=>answers[i]===q[2]?null:i).filter(i=>i!==null);
+  const score=FINAL_TOTAL-mistakes.length;
+  state.final.best=Math.max(state.final.best??0,score);
+  state.final.attempts++;
+  state.final.review=[...new Set(mistakes.flatMap(i=>FINAL_QUIZ[i][4]))].sort((a,b)=>a-b);
+  saveState();
+  return {score,mistakes};
+}
+function reviewLinks(ids){
+  return ids.length?'<div class="review-links">'+ids.map(id=>'<a class="btn secondary" href="#lesson-'+id+'">'+esc(LESSONS[id].short)+' →</a>').join("")+'</div>':"";
+}
+// Перемешиваем варианты в каждой новой попытке, сохраняя исходные индексы.
+function finalOptions(answers){
+  const options=answers.map((text,index)=>({text,index}));
+  for(let i=options.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [options[i],options[j]]=[options[j],options[i]];
+  }
+  return options;
+}
+function renderFinal(){
+  if(!finalGate("final"))return;
+  const f=state.final;
+  main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><section class="lesson-hero"><span class="orb final-orb" aria-hidden="true">★</span><div><div class="eyebrow">МОДУЛЬ 6 · ЭТАП 1</div><h1>Космический экзамен</h1><p>Итоговая викторина · 15 вопросов · без ограничения времени</p></div></section><div class="talk"><div class="avatar" aria-hidden="true">👽</div><div><strong>Гелик</strong><p>Напарник, мы собрали сведения обо всех остановках! «Искорка» уже приближается к Земле. Прежде чем поделиться открытиями с земными ребятами, проверим, насколько хорошо мы разобрались во всём, что изучили. Бортовой компьютер подготовил пятнадцать вопросов. Если ответим верно хотя бы на двенадцать, наш космический отчёт будет готов. А если что-то забудется, вернёмся к нужной теме и освежим знания. Скоро посадка!</p></div></div>'+
+  '<section class="card"><h2>Правила итоговой миссии</h2><p>Выбери один ответ в каждом вопросе. Для зачёта нужно правильно ответить минимум на '+FINAL_PASS+' из '+FINAL_TOTAL+' вопросов (80%). Можно повторять викторину. Искры за уроки не расходуются.</p>'+
+  (f.best!==null?'<p class="notice">Лучший результат: <strong>'+f.best+' / '+FINAL_TOTAL+'</strong> · Попыток: '+f.attempts+(finalPassed()?' · ✓ Зачтено':'')+'</p>':"")+
+  (f.review.length?'<p>Темы для повторения после последней попытки:</p>'+reviewLinks(f.review):"")+
+  (finalPassed()?'<a class="btn" href="#reflection">К рассказу землянам →</a>':"")+'</section>'+
+  '<section class="card"><div class="eyebrow">ПРОВЕРЬ СЕБЯ</div><h2>Вопросы о Солнечной системе</h2><p id="final-counter" aria-live="polite" class="muted">Отвечено: 0 / '+FINAL_TOTAL+'</p><form id="final-form">'+
+  FINAL_QUIZ.map(([q,answers],i)=>'<fieldset class="question" id="fq-'+i+'"><legend>'+(i+1)+'. '+esc(q)+'</legend>'+finalOptions(answers).map(a=>'<label><input required type="radio" name="fq'+i+'" value="'+a.index+'"><span>'+esc(a.text)+'</span></label>').join("")+'<div class="answer-feedback"></div></fieldset>').join("")+
+  '<button class="btn" type="submit">Проверить викторину</button></form><div id="final-result" role="status"></div></section>';
+  const form=document.getElementById("final-form");
+  form.onchange=()=>{document.getElementById("final-counter").textContent="Отвечено: "+form.querySelectorAll("input:checked").length+" / "+FINAL_TOTAL;};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    const answers=FINAL_QUIZ.map((_,i)=>data.has("fq"+i)?Number(data.get("fq"+i)):-1);
+    const result=recordFinal(answers);
+    if(!result)return;
+    FINAL_QUIZ.forEach((q,i)=>{
+      const correct=!result.mistakes.includes(i), field=document.getElementById("fq-"+i);
+      field.classList.add(correct?"correct":"wrong");
+      field.querySelector(".answer-feedback").innerHTML='<p class="feedback '+(correct?"good":"bad")+'">'+(correct?"✓ Верно! ":"Правильный ответ: "+esc(q[1][q[2]])+". ")+esc(q[3])+'</p>';
+    });
+    form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+    const passed=result.score>=FINAL_PASS;
+    const out=document.getElementById("final-result");
+    out.innerHTML='<div class="result-box"><div class="eyebrow">РЕЗУЛЬТАТ</div><h3>'+result.score+' / '+FINAL_TOTAL+' · '+Math.round(result.score/FINAL_TOTAL*100)+'%</h3><p>'+ (passed?"🎉 Викторина зачтена! Теперь расскажи землянам о своих открытиях.":finalPassed()?"Эта попытка ниже порога, но твой прежний зачёт сохранён.":"Ты уже многое знаешь! Повтори отмеченные темы и попробуй снова.")+'</p>'+
+    (state.final.review.length?'<p><strong>Что можно повторить:</strong></p>'+reviewLinks(state.final.review):'<p>Все ответы верны!</p>')+
+    '<div class="button-row"><button class="btn secondary" id="final-retry">Повторить викторину</button>'+(finalPassed()?'<a class="btn" href="#reflection">К рассказу землянам →</a>':"")+'</div></div>';
+    document.getElementById("final-retry").onclick=()=>{renderFinal();window.scrollTo(0,0);};
+    updateSidebar("final");
+    out.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+}
+function saveReflection(report,interest,difficulty){
+  if((!adult&&!finalPassed())||!report.trim())return false;
+  state.final.reflection={report:report.trim().slice(0,1500),interest:interest.trim().slice(0,500),difficulty:difficulty.trim().slice(0,500)};
+  saveState();
+  return true;
+}
+function renderReflection(){
+  if(!finalGate("reflection"))return;
+  const r=state.final.reflection||{};
+  main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><section class="lesson-hero"><span class="orb final-orb" aria-hidden="true">✎</span><div><div class="eyebrow">МОДУЛЬ 6 · ЭТАП 2</div><h1>Рассказ землянам</h1><p>Творческое задание · 5–10 минут</p></div></section><div class="talk"><div class="avatar" aria-hidden="true">👽</div><div><strong>Гелик</strong><p>Посадка прошла успешно! Мы снова на Земле, и теперь наш космический отчёт проверен. Помнишь, ради чего мы начинали путешествие? Я хотел рассказать земным ребятам о Солнечной системе, а ты помог восстановить потерянные записи. Теперь пришло время поделиться открытиями! Загляни в бортжурнал, выбери то, что запомнилось больше всего, и расскажи друзьям или семье, чему ты научился за время экспедиции.</p></div></div><section class="card"><h2>Мой космический отчёт</h2><p>Представь, что ты выступаешь перед землянами. Напиши 5–7 предложений. Что входит в Солнечную систему? Какая планета запомнилась и чем она отличается от Земли? Объясни одно космическое явление. Что удивило тебя больше всего? Можно сначала составить рисунок или рассказать вслух взрослому.</p><a class="back" href="#journal">Открыть бортжурнал →</a><form id="reflection-form"><label for="report"><strong>Мой рассказ (обязательно)</strong></label><textarea id="report" required maxlength="1500" placeholder="Я путешествовал(а) по Солнечной системе…">'+esc(r.report||"")+'</textarea><label for="interest">Загляни в первую запись. Что хотелось узнать в начале полёта? Что ты теперь знаешь?</label><textarea id="interest" maxlength="500" placeholder="В начале путешествия… Теперь я знаю…">'+esc(r.interest||"")+'</textarea><label for="difficulty">Что ещё хочется узнать?</label><textarea id="difficulty" maxlength="500" placeholder="Я хочу узнать…">'+esc(r.difficulty||"")+'</textarea><button class="btn" type="submit">Сохранить рассказ и завершить этап</button><p role="status" id="reflection-status" class="sr-status"></p><div id="reflection-next">'+(reflectionDone()?'<a class="btn secondary" href="#certificate">К сертификату →</a>':"")+'</div></form><p class="muted">Это творческая работа, а не тест. Сайт не проверяет её содержание автоматически; рассказ можно обсудить со взрослым.</p></section>';
+  document.getElementById("reflection-form").onsubmit=e=>{
+    e.preventDefault();
+    const report=document.getElementById("report"), status=document.getElementById("reflection-status");
+    if(!saveReflection(report.value,document.getElementById("interest").value,document.getElementById("difficulty").value)){
+      status.textContent="Напиши хотя бы несколько слов о путешествии.";report.focus();return;
+    }
+    status.textContent="✓ Рассказ сохранён. Сертификат открыт!";
+    document.getElementById("reflection-next").innerHTML='<a class="btn" href="#certificate">Получить сертификат →</a>';
+    updateSidebar("reflection");
+  };
+}
+function issueCertificate(name){
+  if((!adult&&!reflectionDone())||!name.trim())return false;
+  const old=state.final.certificate;
+  state.final.certificate={name:name.trim().slice(0,90), date:old?.date||new Date().toLocaleDateString("ru-RU")};
+  saveState();
+  return true;
+}
+function certificateMarkup(){
+  const c=state.final.certificate;
+  return '<article id="certificate-document" class="certificate-document"><div class="certificate-border"><div class="certificate-kicker">✦ КОСМИЧЕСКАЯ ШКОЛА «ИСКОРКА» ✦</div><div class="certificate-emblem" aria-hidden="true">✦</div><h2>СЕРТИФИКАТ</h2><p class="certificate-subtitle">Юного исследователя космоса</p><p>Награждается</p><div class="certificate-name">'+esc(c.name)+'</div><p>за успешное прохождение образовательного курса</p><h3>«Первое знакомство с Солнечной системой:<br> Солнце и планеты»</h3><div class="certificate-stats"><div><strong>11 из 11</strong><span>учебных тем</span></div><div><strong>'+(adult?'—':state.final.best)+' из '+FINAL_TOTAL+'</strong><span>итоговая викторина</span></div><div><strong>'+scoreSum()+' из '+TOTAL*4+'</strong><span>искры знаний</span></div></div><p class="certificate-note">Миссия завершена · Рассказ землянам представлен</p><div class="certificate-sign"><span>Дата: '+esc(c.date)+'</span><span>Гелик · Корабль «Искорка»</span></div><p class="certificate-disclaimer">Учебная награда за прохождение курса</p></div></article>';
+}
+function renderCertificate(){
+  if(!finalGate("certificate"))return;
+  if(adult){
+    state.final.certificate={name:"Образец",date:new Date().toLocaleDateString("ru-RU")};
+    main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><h1>Образец сертификата</h1><p>В режиме взрослого показаны пробные результаты.</p>'+certificateMarkup();
+    return;
+  }
+  const c=state.final.certificate;
+  main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><section class="lesson-hero"><span class="orb final-orb" aria-hidden="true">✦</span><div><div class="eyebrow">МОДУЛЬ 6 · ЭТАП 3</div><h1>Миссия выполнена!</h1><p>Ты прошёл все учебные темы, викторину и подготовил рассказ.</p></div></section><div class="talk"><div class="avatar" aria-hidden="true">👽</div><div><strong>Гелик</strong><p>Спасибо, напарник! Когда «Искорка» потеряла заряд и записи, я думал, что путешествие придётся отменить. Но вместе мы восстановили маршрут, исследовали Солнечную систему и поделились открытиями с землянами. Корабль снова в строю, а у тебя есть настоящий исследовательский опыт. Я вручаю тебе сертификат юного исследователя космоса. Не переставай задавать вопросы: впереди ещё столько открытий!</p></div></div><section class="card"><h2>Твоя заслуженная награда</h2><p>Напиши имя, которое будет указано в сертификате. Можно использовать имя или псевдоним. Данные сохраняются только в этом браузере.</p><form id="certificate-form"><label for="certificate-name">Имя исследователя</label><input class="name-input" id="certificate-name" required maxlength="90" autocomplete="off" value="'+esc(c?.name||"")+'" placeholder="Например, Саша"><button class="btn" type="submit">'+(c?"Обновить сертификат":"Создать сертификат")+'</button><p id="certificate-status" role="status" class="sr-status"></p></form></section><div id="certificate-preview">'+(c?certificateMarkup():"")+'</div><div id="certificate-actions" class="button-row">'+(c?'<button class="btn" id="print-certificate">Распечатать / сохранить PDF</button><a class="btn secondary" href="#journal">Мои открытия</a>':"")+'</div><p class="muted">При печати откроется диалог браузера. Выбери принтер или «Сохранить как PDF».</p>';
+  function bindPrint(){const b=document.getElementById("print-certificate");if(b)b.onclick=()=>window.print();}
+  bindPrint();
+  document.getElementById("certificate-form").onsubmit=e=>{
+    e.preventDefault();
+    const name=document.getElementById("certificate-name"), status=document.getElementById("certificate-status");
+    if(!issueCertificate(name.value)){status.textContent="Введи имя или псевдоним.";name.focus();return;}
+    status.textContent="✓ Сертификат готов!";
+    document.getElementById("certificate-preview").innerHTML=certificateMarkup();
+    document.getElementById("certificate-actions").innerHTML='<button class="btn" id="print-certificate">Распечатать / сохранить PDF</button><a class="btn secondary" href="#journal">Мои открытия</a>';
+    bindPrint();updateSidebar("certificate");
+  };
+}
+function finalJournal(){
+  const f=state.final, r=f.reflection;
+  return '<section class="card"><h2>Возвращение на Землю</h2><p>Итоговая викторина: '+(f.best===null?"ещё не пройдена":f.best+' / '+FINAL_TOTAL+(finalPassed()?' · ✓ Зачтено':""))+'</p>'+
+  (r?'<h3>Мой рассказ землянам</h3><p class="reflection-text">'+esc(r.report)+'</p>'+(r.interest?'<h3>Самое интересное</h3><p class="reflection-text">'+esc(r.interest)+'</p>':"")+(r.difficulty?'<h3>Что хочу узнать дальше</h3><p class="reflection-text">'+esc(r.difficulty)+'</p>':""):'<p class="muted">Рассказ пока не заполнен.</p>')+
+  (certificateDone()?'<a class="btn" href="#certificate">Мой сертификат →</a>':finalOpen()?'<a class="btn" href="#'+nextFinal()+'">Продолжить финальную миссию →</a>':"")+'</section>';
+}
+
+;
+// Учебные схемы в координатах 480 × 190.
+const planets = ['Солнце','Меркурий','Венера','Земля','Марс','Юпитер','Сатурн','Уран','Нептун'];
+const paint = ['#ffbd48','#b9a99f','#ecae61','#448ddb','#dc7650','#dcaa81','#eec98b','#86d8d8','#73b8df','#b49a99','#bfc7d8'];
+const circle = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const lineArt = (d,c='#cedbff',w=2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const area = (d,c) => `<path d="${d}" fill="${c}"/>`;
+const caption = (x,y,s,n=16) => `<text x="${x}" y="${y}" fill="#f4f5ff" text-anchor="middle" font-size="${n}" font-family="Arial,sans-serif">${s}</text>`;
+let artNumber=0;
+function gradient(id,colors,x=30,y=24,r=78){
+  return '<radialGradient id="'+id+'" cx="'+x+'%" cy="'+y+'%" r="'+r+'%">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c[0]+'" stop-opacity="'+(c[1]??1)+'"/>').join('')+'</radialGradient>';
+}
+function scene(content,alt,height=190){
+  const id='sky'+artNumber++;
+  const stars=Array.from({length:Math.round(height/6)},(_,j)=>circle((j*137+21)%472+4,(j*j*13+31*j+19)%(height-10)+5,j%6?0.8:1.5,j%3?'#c3d8ff':'#ffe7be')).join('');
+  return `<svg class="diagram" role="img" aria-label="${esc(alt)}" viewBox="0 0 480 ${height}" xmlns="http://www.w3.org/2000/svg"><defs>${gradient(id,[[['#403468','#204563','#393960'][alt.length%3]],['#192748'],['#101630']],25,28,85)}<clipPath id="${id}box"><rect width="480" height="${height}" rx="18"/></clipPath></defs><g clip-path="url(#${id}box)"><rect width="480" height="${height}" fill="url(#${id})"/><g opacity=".38">${stars}</g>${content}</g></svg>`;
+}
+function star(x,y,r,c='#ffad42',edge='#f48138'){
+  const id='star'+artNumber++;
+  return '<defs>'+gradient(id,[[c,.95],[c,.48],[c,0]],50,50,50)+gradient(id+'s',[['#fffbe1'],[c],[edge]],31,28,78)+'</defs><g class="radiance">'+circle(x,y,r*1.85,'url(#'+id+')')+'</g>'+circle(x,y,r,'url(#'+id+'s)');
+}
+function globe(i,x,y,r,features=true){
+  if(i===0)return star(x,y,r);
+  const id='body'+artNumber++;
+  const clip='<defs><clipPath id="'+id+'"><circle r="50"/></clipPath>'+gradient(id+'g',[['#fff9df',.46],['#fff',.03],['#271948',.1],['#0a1235',.53]],29,24,81)+'</defs>';
+  const band=(y,w,c,b=14)=>lineArt('M-68 '+(y-b)+' Q0 '+(y+b)+' 68 '+(y-b),c,w);
+  let texture='';
+  if(i===3)texture=area('M-52 -20L-33 -42 -8 -37 0 -24 -13 -14 -9 -4 -27 1 -36 -7Z M-20 3L1 5 6 16 -8 36 -14 26Z M16 -34L35 -22 50 -8 27 -5 23 13 15 22 6 0 15 -12 8 -17Z','#58cea1');
+  if([1,10,4,9].includes(i))texture=Array.from({length:19},(_,j)=>{
+    const a=(j*37+i*7)%93-46,b=(j*j*13+11*j+i*13)%89-44,d=2+(j*7)%10;
+    return '<g opacity="'+(i===4||i===9 ? .22:.48)+'">'+circle(a,b,d*.8,'#ffdfb3')+circle(a,b-1,d*.8,'#514257')+circle(a,b,d*.63,paint[i])+'</g>';
+  }).join('');
+  if(i===4)texture+=band(-44,7,'#ffe8cf')+area('M-50 7L-30 3 -18 13 0 10 23 22 -13 20Z','#ac5039');
+  if(i===9)texture+=area('M0 29C-50 -6 -17 -31 0 -12C20 -30 44 -5 0 29Z','#ffe4cc');
+  if(i===2)texture=[-39,-24,-16,1,7,24,39].map((v,j)=>band(v,j%2?5:10,j%2?'#ffdc90':'#ffe4b1',21)).join('');
+  if(i===5&&features)texture=features==='patches'?[[-42,-28],[-10,-33],[28,-25],[-22,-10],[10,-4],[46,0],[-49,7],[-25,21],[2,29],[40,34],[-16,45]].map(([x,y],j)=>'<g transform="translate('+x+' '+y+') rotate('+(j*51%37-18)+')">'+area('M-17 1Q-19 -6 -10 -5C-7 -13 2 -9 5 -6Q15 -8 16 0T4 6Q-7 12 -10 6Q-17 7 -17 1',j%2?'#b26f54':'#ffebbf')+'</g>').join(''):
+    [-43,-35,-30,-20,-14,-5,1,9,18,24,32,39,45].map((v,j)=>band(v,[6,3,5,10,2,11,2,7,9,3,7,4,3][j],['#a7614c','#ffe8c2','#fff2cc','#ad5740','#fbd49d','#fff0ce','#e9bc87','#af6049','#fff2ce','#b3694b','#f5ddbd','#9e604a','#fff3cf'][j])).join('')+(features===true?stormArt(16,17,1):'');
+  if(i===6)texture=[-34,-28,-11,-4,8,24,32].map((v,j)=>band(v,j%2?4:8,j%2?'#ce975c':'#ffe1a9',8)).join('');
+  if(i===7)texture=band(-23,6,'#adebeb')+band(4,2,'#aae4ed')+band(31,9,'#60c8d1');
+  if(i===8)texture=band(-29,14,'#6298d8')+band(-12,4,'#afe6ff')+band(22,5,'#a0ddff')+band(34,8,'#4a88ca')+'<ellipse cx="-13" cy="6" rx="10" ry="5" fill="#365591"/>';
+  const ring=(i===6||i===7)&&features;
+  const arc=s=>'<g transform="rotate('+(i===7?82:-19)+')">'+(i===7?[74,79]:[64,70,77,81]).map((a,j)=>lineArt('M-'+a+' 0A'+a+' '+a*.29+' 0 0 '+s+' '+a+' 0',i===7?'#c9faff':['#e1ae77','#ffe4af','#fff1ca','#dba676'][j],i===7?1:[4,7,3,1.6][j])).join('')+'</g>';
+  return '<g transform="translate('+x+' '+y+') scale('+r/50+')">'+clip+(ring?arc(1):'')+'<g clip-path="url(#'+id+')">'+circle(0,0,50,paint[i])+texture+circle(0,0,50,'url(#'+id+'g)')+'</g>'+(ring?arc(0):'')+'</g>';
+}
+function stormArt(x,y,s){
+  return '<g transform="translate('+x+' '+y+') scale('+s+' '+(s*.60)+')"><ellipse rx="14" ry="14" fill="#ffda99"/>'+circle(0,0,12,'#c24a34')+'<g class="eddy">'+lineArt('M-10 0C-7 -14 14 -7 8 4S-9 7 -4 0Q-1 -4 3 0','#ff9c68',2)+'</g></g>';
+}
+function landscape(night){
+  const ground=night?'#444962':'#c0b3a8',shadow=night?'#20263d':'#786e70';
+  return (night?circle(55,33,2,'white')+circle(98,21,2,'white')+circle(182,39,2,'white'):globe(0,44,30,18))+
+    area('M0 92L58 56 93 76 150 51 230 88V148H0Z',shadow)+area('M0 92Q106 67 230 92V148H0Z',ground)+
+    [[76,112,48],[172,98,26],[188,131,19]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r/3}" fill="${shadow}" stroke="${night?'#70758e':'#ebd7bf'}" stroke-width="3"/>`).join('');
+}
+function picture(k,title){
+  const pair=(a,b)=>globe(a,130,83,49)+globe(b,350,83,48)+caption(130,171,planets[a])+caption(350,171,planets[b]);
+  const row=(names,ids)=>names.map((n,i)=>globe(ids[i],80+i*160,78,36)+caption(80+i*160,158,n)).join('');
+  const stone=area('M185 100L197 53 246 31 285 54 300 111 251 143 210 136Z','#a99a90')+area('M185 100L246 85 285 54 300 111 251 143 210 136Z','#74686b')+circle(223,68,10,'#817376');
+  const mountains=area('M0 145L100 103 177 119 226 62 256 62 336 122 408 96 480 130V190H0Z','#ba6148')+area('M0 150Q180 117 480 155V190H0Z','#df9667');
+  const orbit=globe(0,240,90,32)+'<ellipse cx="240" cy="90" rx="172" ry="64" stroke="#7185b9" stroke-width="2" fill="none"/>'+globe(3,68,90,22);
+  const axis=(x,a)=>`<g transform="translate(${x} 86) rotate(${a})">${lineArt('M0 -69V69','#ffe29b',3)}${circle(0,-66,4,'#fff')}</g>`;
+  let art='';
+  switch(k){
+        case 'launch':art=globe(3,95,162,107)+globe(4,412,48,28)+lineArt('M140 55Q230 -5 385 48','#9dd1ff',2)+'<g transform="translate(244 50) rotate(18)"><g class="float">'+area('M-27 -9L-45 -19 -40 0 -45 18 -27 10Z','#ffbf50')+area('M-20 -12L-32 -26 8 -15 8 15 -32 26 -20 12Z','#ff7590')+area('M-29 -11Q9 -26 43 0Q9 26 -29 11Z','#fff5eb')+area('M24 -11Q36 -7 43 0Q36 7 24 11Z','#ff7290')+circle(2,0,11,'#544486')+circle(2,0,8,'#85e2da')+'</g></g>'+caption(342,140,'В путь с Земли!',21);break;
+    case 'neighbors':case 'inner':{
+      const ids=k==='inner'?[1,2,3]:[0,1,2,3,4];
+      art=ids.map((i,j)=>{
+        const x=(j+.5)*480/ids.length,r=[36,14,32,34,19][i];
+        return (i===(k==='inner'?2:1)?'<circle cx="'+x+'" cy="82" r="'+(r+9)+'" stroke="#ffdf8e" stroke-width="2" fill="none"/>':'')+globe(i,x,82,r)+caption(x,157,planets[i],ids.length===5?15:18);
+      }).join('');break;}
+    case 'reflect':
+      art=globe(0,60,120,32)+globe(2,254,47,31)+globe(3,419,126,32)+caption(60,174,'Солнце')+caption(254,102,'Венера')+caption(419,179,'Земля')+caption(101,43,'1. Свет Солнца')+caption(387,27,'2. Отражённый')+caption(387,47,'свет')+lineArt('M94 107L221 59M206 55L221 59 213 72','#ffe088',4)+lineArt('M280 66L386 112M379 98L386 112 371 115','#92eeff',4);break;
+    case 'crater':
+      art=caption(115,29,'1. Камень падает')+caption(365,29,'2. После удара')+area('M0 117H229V190H0Z M251 117L285 117 301 105Q365 214 429 105L445 117H480V190H251Z','#aa8677')+lineArt('M0 117H229M251 117L285 117 301 105Q365 214 429 105L445 117H480','#fcd19b',5)+globe(1,115,60,15)+lineArt('M115 80V106M107 97L115 106 123 97','#ffd678',3)+caption(115,156,'Поверхность')+caption(365,65,'Кратер')+lineArt('M365 76V133M356 123L365 133 374 123','#ffd678',3);break;
+    case 'river':
+      art=area('M0 81L76 46 137 65 204 24 258 24 337 62 413 35 480 74V190H0Z','#aa5144')+area('M0 81Q208 58 480 80V190H0Z','#e69762')+area('M237 74C80 90 378 96 270 110S21 135 178 163L324 195H412L192 149C62 129 242 135 300 114S130 88 247 74Z','#974633')+lineArt('M245 74C130 88 358 93 300 114S62 129 192 149L412 195','#ffbe87',3)+lineArt('M417 92L320 124 281 117M97 94L147 114 176 123','#ad5739',4);break;
+    case 'triton':
+      return scene('<circle cx="126" cy="111" r="82" fill="none" stroke="#7fc9ff" stroke-width="2" stroke-dasharray="5 5"/>'+globe(8,126,111,42)+lineArt('M77 111A49 49 0 0 1 175 111M166 99L175 111 183 98','#ffcc68',4)+lineArt('M208 111A82 82 0 0 0 126 29M138 20L126 29 139 37','#87efff',4)+'<g transform="translate(126 111)"><g class="satellite">'+globe(10,-82,0,13)+'</g></g>'+lineArt('M257 42H302L290 32M302 42L290 52','#ffcc68',4)+caption(355,76,'Нептун вращается')+caption(355,98,'по часовой стрелке')+lineArt('M302 130H257L270 120M257 130L270 140','#87efff',4)+caption(355,163,'Тритон летит вокруг')+caption(355,185,'него в другую сторону'),title,218);
+    case 'farstar':art=star(120,81,48)+star(365,81,6)+caption(120,165,'Вблизи')+caption(365,165,'Издалека');break;
+    case 'evening':art=area('M0 148Q250 52 480 147V190H0Z','#e98274')+area('M0 161L80 110 173 151 293 120 350 150 420 127 480 148V190H0Z','#302e57')+star(315,58,5,'#fff5d4','#ffe5ca')+caption(213,64,'Венера')+lineArt('M253 58H299');break;
+    case 'storm':art=globe(5,110,92,76)+lineArt('M151 116L287 48M151 124L287 144','#f9d8a6')+stormArt(367,95,6)+caption(361,174,'Облака в буре');break;
+    case 'belts':art=globe(5,240,94,83)+lineArt('M88 67H181L169 56M181 67L169 78M395 116H302L315 105M302 116L315 127','#fff1ad',4);break;
+    case 'giants':art=globe(5,130,84,70)+globe(6,350,84,58)+caption(130,176,'Юпитер')+caption(350,176,'Сатурн');break;
+    case 'distance':art=star(54,86,29)+globe(3,151,86,16)+globe(7,412,86,43)+caption(54,164,'Солнце')+caption(151,164,'Земля')+caption(412,164,'Уран')+lineArt('M182 86H341L329 77M341 86L329 95','#f2d993',3);break;
+    case 'wind':art=globe(8,240,95,80)+lineArt('M108 61Q216 93 363 61L344 54M363 61L349 75M96 111Q240 151 382 111L363 106M382 111L368 126','#c0f9ff',3);break;
+    case 'tails':art=globe(0,238,100,36)+area('M127 100L18 78 43 100 18 122Z M352 100L462 78 436 100 462 122Z','#8dcaf1')+circle(127,100,10,'white')+circle(352,100,10,'white')+caption(240,31,'Хвост направлен от Солнца');break;
+    case 'system':
+      return scene(planets.map((name,i)=>{
+        const x=80+i%3*160,y=56+Math.floor(i/3)*124;
+        return globe(i,x,y,[43,15,22,23,18,39,31,24,24][i])+caption(x,y+59,(i?i+'. ':'')+name,19);
+      }).join('')+caption(240,393,'Порядок от Солнца • размеры условные',16),'От Солнца по порядку: '+planets.join(', '),410);
+    case 'bear':
+      art=lineArt('M40 54L103 41 165 58 222 92 261 150 380 133 407 60 222 92','#8ea7e8')+[[40,54],[103,41],[165,58],[222,92],[261,150],[380,133],[407,60]].map(([x,y])=>star(x,y,5,'#ffe9ab','#ffcb66')).join('')+caption(113,102,'Ручка')+caption(325,111,'Чаша');break;
+    case 'colors':art=['#ff7455','#ffd770','#fff','#90caff'].map((c,i)=>star(62+119*i,74,30,c,c)+caption(62+119*i,134,['Красная','Жёлтая','Белая','Голубая'][i])).join('')+caption(240,171,'Холоднее     →     Горячее');break;
+    case 'phases':
+      return scene(['Новолуние','Растущий серп','Первая четверть','Растущая Луна','Полнолуние','Убывающая Луна','Последняя четверть','Убывающий серп'].map((s,i)=>{
+        const x=120+i%2*240,y=42+Math.floor(i/2)*114;
+        const light=['','M0 -33A33 33 0 0 1 0 33A20 33 0 0 0 0 -33','M0 -33A33 33 0 0 1 0 33Z','M0 -33A33 33 0 0 1 0 33A20 33 0 0 1 0 -33'];
+        return `<g transform="translate(${x} ${y}) scale(${i>4?-1:1} 1)">${circle(0,0,34,'#495776')}${i===4?circle(0,0,33,'#fff1cd'):area(light[Math.min(i,8-i)]||'M0 0','#fff1cd')}</g>`+caption(x,y+56,(i+1)+'. '+s,17);
+      }).join('')+caption(240,473,'Вид из Северного полушария'),title,490);
+    case 'mercury':art='<g transform="translate(6 4)">'+landscape(false)+'</g><g transform="translate(244 4)">'+landscape(true)+'</g>'+caption(120,177,'День')+caption(360,177,'Ночь');break;
+    case 'seasons':case 'day':case 'pole':{
+      const season=k==='seasons',pole=k==='pole';
+      art=globe(0,season?240:68,85,36);
+      for(const x of season?[82,398]:[320]){
+        art+=globe(pole?7:3,x,86,48,false)+`<g transform="translate(${x} 86)">${area('M0 -48A48 48 0 0 '+(x<240?0:1)+' 0 48Z','#070e2abf')}</g>`+axis(x,pole?-82:23);
+      }
+      art+=season?caption(85,179,'На севере лето')+caption(393,179,'На севере зима'):lineArt('M120 86H238M227 77L238 86 227 95','#ffda87',4)+caption(175,69,'Свет')+caption(275,174,'День')+caption(366,174,'Ночь');break;}
+    case 'tilt':art=pair(3,7)+axis(130,23)+axis(350,-82);break;
+    case 'orbit':art=orbit+caption(240,181,'Путь Земли вокруг Солнца');break;
+    case 'belt':art=globe(9,240,90,35)+Array.from({length:34},(_,i)=>circle(240+175*Math.cos(i*2.4),90+66*Math.sin(i*2.4),3+i%5,'#b6c4e0')).join('')+caption(240,183,'Плутон и ледяные тела • схема');break;
+    case 'year':case 'calendar':{
+      const summer=k==='year';
+      art=caption(240,35,summer?'Год Меркурия • 88 суток':'Земля • 165 оборотов')+area('M43 50H420V71H43Z','#79d9c5')+caption(240,116,summer?'Июнь, июль, август • 92 суток':'Нептун • 1 оборот')+area('M43 132H'+(summer?437:45.3)+'V153H43Z','#ffd471');break;}
+    case 'jmoons':art=row(['Ио','Европа','Ганимед'],[2,10,1]);break;
+    case 'smoons':art=row(['Сатурн','Титан','Энцелад'],[6,2,10]);break;
+    case 'marsmoons':art=globe(4,240,85,52)+'<g transform="translate(20 62) scale(.24)">'+stone+'</g><g transform="translate(363 70) scale(.15)">'+stone+'</g>'+caption(79,151,'Фобос')+caption(399,151,'Деймос');break;
+    case 'rings':art=globe(6,113,94,60)+lineArt('M198 65L272 33M198 74L272 142','#98abda')+circle(327,87,77,'#26385b')+Array.from({length:32},(_,i)=>circle(327+Math.sqrt(i)*11*Math.cos(i*2.4),87+Math.sqrt(i)*11*Math.sin(i*2.4),4+i%5,i%6?'#ceeaff':'#ac9180')).join('')+caption(325,182,'Лёд, камни и пыль');break;
+    case 'size':art=globe(5,240,86,74)+Array.from({length:11},(_,i)=>globe(3,173+i*13.4,86,6.6)).join('')+caption(240,182,'Примерно 11 Земель в ряд');break;
+    case 'sizes':art=globe(3,101,78,66)+globe(10,265,78,18)+globe(9,389,78,12)+caption(101,173,'Земля')+caption(265,173,'Луна')+caption(389,173,'Плутон');break;
+    case 'twins':art=pair(7,8);break;
+    case 'moon':art=globe(3,145,88,58)+globe(10,340,88,17)+caption(145,172,'Земля')+caption(340,172,'Луна');break;
+    case 'inside':art=circle(240,91,75,'#8bd4e0')+circle(240,91,60,'#4978ad')+circle(240,91,27,'#eab87d')+lineArt('M124 53H179M278 96H357')+caption(78,32,'Холодные')+caption(78,53,'газы')+caption(391,68,'Горячие')+caption(391,88,'глубины');break;
+    case 'rock':art=stone;break;
+    case 'mountain':art=mountains+caption(240,43,'Олимп');break;
+    case 'rover':art=mountains+area('M143 74H313L290 120H156Z','#eed5a3')+lineArt('M194 74V34H225M292 100L355 66 380 104','#dae4ed',7)+circle(227,34,11,'#7cb3ca')+[170,222,274].map(x=>circle(x,126,21,'#283347')+circle(x,126,10,'#8693ab')).join('')+caption(137,31,'Камера')+caption(381,45,'Прибор');break;
+    case 'ceres':art=row(['Марс','Церера','Юпитер'],[4,1,5]);break;
+    case 'comet':art=globe(0,68,95,40)+area('M222 95Q310 76 447 47L410 94 450 130Q314 113 222 95','#82acdf')+circle(225,95,15,'#f1fcff')+caption(67,166,'Солнце')+caption(225,146,'Комета')+caption(365,37,'Хвост');break;
+    case 'meteor0':case 'meteor1':case 'meteor2':art=area('M0 124Q240 65 480 124V190H0Z','#446c9a')+area('M0 163Q240 104 480 163V190H0Z','#537b66')+(k==='meteor1'?lineArt('M173 48L265 119','#ffcf76',6)+circle(265,119,8,'#fff'): `<g transform="translate(195 ${k==='meteor0'?15:112}) scale(.19)">${stone}</g>`);break;
+    case 'water':art=area('M60 39H165L155 149H70Z','#bce4ff')+area('M67 72H158L150 143H76Z','#539be3')+area('M298 63L366 48 403 75 339 92Z','#e9ffff')+area('M298 63L339 92V144L298 111Z','#aadafa')+area('M339 92L403 75V124L339 144Z','#7ab4de')+caption(112,175,'Жидкая вода')+caption(352,175,'Лёд');break;
+    case 'heat':art=pair(1,2)+caption(130,20,'Тонкая оболочка')+caption(350,20,'Плотная оболочка');break;
+    case 'steps':art=['Карточки','Тренировка','Практика','Тест'].map((v,i)=>circle(60+120*i,74,25,'#394b85')+caption(60+120*i,81,i+1,22)+caption(60+120*i,134,v)).join('');break;
+    case 'retry':art=[2,3].map((count,j)=>caption(118+j*240,52,(j+1)+'-я попытка')+[0,1,2,3].map(i=>circle(53+i*43+j*240,93,16,i<count?'#ffcd67':'#556698')).join('')+caption(118+j*240,151,count+' из 4')).join('')+lineArt('M219 93H262L252 84M262 93L252 102','#9ee6e6',3);break;
+    case 'sparks':art=[0,1,2,3].map(i=>circle(90+i*100,85,33,i<3?'#ffcb63':'#3d527a')).join('')+caption(240,160,'3 из 4 • можно лететь');break;
+    case 'book':art=area('M117 32H365V158H117Z','#fff2d0')+lineArt('M240 32V158M140 68H214M140 90H200M261 68H335M261 90H324','#726584',4);break;
+    default:art=globe(({sun:0,venus:2,earth:3,mars:4,jupiter:5,storm:5,saturn:6,uranus:7,neptune:8,wind:8,pluto:9})[k],240,95,k==='uranus'?54:73);
+  }
+  return scene(art,title);
+}
+;
+const glossary={
+  'Атмосфера':'Оболочка из газов вокруг планеты.',
+  'Орбита':'Путь одного тела вокруг другого, например Земли вокруг Солнца.',
+  'Ось':'Воображаемая линия, вокруг которой вращается планета.',
+  'Полюс':'Одно из двух мест, где ось вращения выходит на поверхность шара.',
+  'Кратер':'Углубление, которое может появиться после удара космического камня.',
+  'Спутник':'Тело, которое движется вокруг планеты. Естественный спутник возник в природе.',
+  'Русло':'Углубление, по которому течёт или раньше текла река.',
+  'Фаза Луны':'Вид освещённой части Луны с Земли.',
+  'Метан':'Газ, который поглощает часть красного света.',
+  'Сутки':'Для Земли это примерно 24 часа.'
+};
+function showReadingCards(l){
+  let n=0;
+  const panel=document.getElementById('reading-card');
+  const prev=document.getElementById('reading-prev'),next=document.getElementById('reading-next');
+  function draw(){
+    const [title,body,key]=l.facts[n];
+    const zoom=['system','bear','phases','seasons','reflect','crater','triton','rings','sizes','mercury','size','inside'].includes(key);
+    const terms=Object.keys(glossary).filter(t=>t==='Ось'?/(^|[^а-яё])ос(ь|и|ью)(?=$|[^а-яё])/iu.test(title+' '+body):(title+' '+body).toLowerCase().includes(t.toLowerCase().slice(0,t==='Фаза Луны'?3:-1)));
+    panel.innerHTML='<div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'+
+      terms.map(t=>'<details><summary>'+t+'</summary>'+glossary[t]+'</details>').join('')+'</div><div class="figure">'+picture(key,title)+(zoom?'<button type="button" class="btn secondary zoom">Увеличить рисунок</button>':'')+'</div>';
+    if(zoom)panel.querySelector('.zoom').onclick=()=>{
+      const d=document.createElement('dialog');
+      d.className='large-art';
+      d.setAttribute('aria-label',title);
+      d.innerHTML='<form method="dialog"><button class="btn">Закрыть ×</button></form><div>'+picture(key,title)+'</div>';
+      d.onclose=()=>d.remove();
+      document.body.append(d);d.showModal();
+    };
+    document.getElementById('reading-count').textContent=(n+1)+' из '+l.facts.length;
+    prev.disabled=n===0;
+    next.textContent=n===l.facts.length-1?'К тренировке →':'Далее →';
+  }
+  prev.onclick=()=>{if(n)n--;draw();};
+  next.onclick=()=>{
+    if(n<l.facts.length-1){n++;draw();return;}
+    const t=document.getElementById('training');t.tabIndex=-1;t.focus();t.scrollIntoView();
+  };
+  draw();
+}
+function choices(label,opts){
+  return '<label class="pair"><span>'+esc(label)+'</span><select required><option value="">Выбери…</option>'+opts.map((o,i)=>'<option value="'+i+'">'+esc(o)+'</option>').join('')+'</select></label>';
+}
+function exercise(host,rows,keys,hint,done,button='Проверить'){
+  host.innerHTML=rows.join('')+'<button type="button" class="btn secondary">'+button+'</button><p role="status"></p>';
+  const fields=[...host.querySelectorAll('select')],out=host.querySelector('p');
+  host.querySelector('button').onclick=()=>{
+    let count=0;
+    fields.forEach((f,i)=>{
+      const ok=f.value===String(keys[i]);
+      f.setAttribute('aria-invalid',String(!ok));
+      if(ok)count++;
+    });
+    out.textContent=count===fields.length?'✓ Всё верно!':'Верно '+count+' из '+fields.length+'. '+hint;
+    if(count===fields.length)done();
+  };
+  host.onchange=e=>{e.target.removeAttribute('aria-invalid');out.textContent='';};
+}
+const hints=['Сначала знакомимся с материалом, в конце проверяем знания.','Подумай, откуда берётся свет.','Где на рисунке виден солнечный свет?','Сравни, какая атмосфера лучше удерживает тепло.','Различай поворот вокруг оси и путь вокруг Солнца.','Для каждого дела нужен свой прибор или часть робота.','Вспомни, где вулканы, а где лёд.','Кольца есть у обоих гигантов.','Представь Уран лежащим на боку.','Голубоватый цвет связан с метаном у обоих гигантов.','Вспомни, какие тела обращаются вокруг планет.','Уточни, где находится камень и когда мы видим свет.'];
+function renderActivity(l){
+  const id=l.id,a=l.activity,host=document.getElementById('activity-panel'),msg=document.getElementById('activity-feedback');
+  function success(){
+    if(!state.activities.includes(id)){
+      state.activities.push(id);saveState();renderQuiz(l);
+    }
+    msg.textContent='✓ Отличная работа! Теперь можно перейти к практике и тесту.';
+  }
+  if(state.activities.includes(id))msg.textContent='Тренировка пройдена. Можно повторить её или перейти к тесту.';
+  if(id===2)host.innerHTML=picture('mercury','Один участок Меркурия днём и ночью');
+  if(id===11)host.innerHTML='<div class="strip">'+[1,2,0].map((v,i)=>'<div>'+picture('meteor'+v,a.items[i])+(i+1)+'</div>').join('')+'</div>';
+  const form=document.createElement('div');host.append(form);
+  const extra=document.createElement('div');host.append(extra);
+  const rows=a.items.map((s,i)=>choices((id===11?(i+1)+'. ':'')+s,a.cats));
+  if(id===8){
+    host.insertAdjacentHTML('afterbegin','<div id="axis-demo"></div>');
+    const demo=host.firstElementChild;
+    function model(){
+      const parts=[...form.querySelectorAll('select')].map((f,i)=>{
+        const angle=f.value===''?0:f.value==='1'?-82:23;
+        return `<g transform="translate(${120+i*240} 86) rotate(${angle})">${globe(i?7:3,0,0,49,false)}${lineArt('M0 -70V70','#ffd471',3)}<g class="spin">${circle(0,0,6,'#fff')}</g></g>`+caption(120+i*240,178,i?'Уран':'Земля');
+      });
+      demo.innerHTML=scene(parts.join(''),'Оси планет и движение метки при вращении');
+    }
+    form.addEventListener('change',()=>{demo.classList.remove('running');model();extra.innerHTML='';});
+    exercise(form,rows,a.keys,hints[id],()=>{
+      demo.classList.add('running');
+      exercise(extra,[choices('Где на полюсе день может длиться много лет?',['Земля','Уран'])],[1],hints[8],success);
+    },'Запустить модель');
+    model();return;
+  }
+  exercise(form,rows,a.keys,hints[id],()=>{
+    if(id!==2)return success();
+    exercise(extra,[choices('Почему ночью поверхность быстро остывает?',['Из-за кратеров','Из-за очень тонкой атмосферы','Из-за отсутствия спутников'])],[1],'Какая оболочка помогает планете удерживать тепло?',success);
+  });
+}
+function workshop(id){
+  const root=document.getElementById('workshop');
+  const record=text=>{
+    const note=document.getElementById('note');
+    if(!note.value.includes(text))note.value+=(note.value?'\n':'')+text;
+    note.dispatchEvent(new Event('change'));
+  };
+  if(id===1){
+    const dots=[[10,22],[24,39],[32,15],[47,32],[61,11],[75,29],[90,13],[12,64],[23,83],[38,62],[52,84],[61,57],[76,77],[91,58]];
+    let path=[...(state.stars||[])];
+    root.innerHTML='<div class="sky"></div><div class="button-row"><button class="btn secondary">Отменить точку</button><button class="btn secondary">Начать заново</button></div>';
+    const sky=root.firstElementChild;
+    sky.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#9cdfff" stroke-width=".7"/></svg>'+dots.map(([x,y],i)=>`<button aria-label="Звезда ${i+1}" style="left:${x}%;top:${y}%">✦</button>`).join('');
+    function draw(){
+      sky.querySelector('polyline').setAttribute('points',path.map(i=>dots[i].join(',')).join(' '));
+      state.stars=path;saveState();
+    }
+    sky.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(path.at(-1)!==i&&path.length<150)path.push(i);draw();});
+    const [undo,reset]=root.lastElementChild.children;
+    undo.onclick=()=>{path.pop();draw();};reset.onclick=()=>{path=[];draw();};draw();
+  }
+  if(id===6){
+    root.innerHTML='<div id="portrait"></div><div></div>';
+    const form=root.lastElementChild;
+    exercise(form,[choices('Как расположены облака на Юпитере?',['Отдельными пятнами','Широкими полосами']),choices('Как движутся облака внутри бури?',['По кругу','Вдоль полосы'])],[1,0],'Сравни направление ветра в облачных поясах и внутри бури.',()=>record('На Юпитере видны пояса облаков. Внутри Большого Красного Пятна облака движутся по кругу.'));
+    function draw(){
+      const [bands,flow]=[...form.querySelectorAll('select')].map(s=>s.value);
+      const model=globe(5,117,94,78,bands===''?false:bands==='1'?'bands':'patches');
+      const detail=flow==='0'?lineArt('M-35 0A35 21 0 1 1 -8 20L3 13M-8 20L2 29','#fff',3)+'<g transform="scale(1 .6)"><g class="eddy">'+circle(35,0,5,'white')+'</g></g>':flow==='1'?lineArt('M-35 0H35L24 -9M35 0L24 9','#fff',3)+'<g class="flow">'+circle(-32,0,4,'white')+'</g>':'';
+      root.firstElementChild.innerHTML=scene(model+'<ellipse cx="142" cy="119" rx="21" ry="12" fill="#b54431"/>'+lineArt('M161 114L293 60M161 125L293 132','#ffce9d')+'<g transform="translate(358 96)"><ellipse rx="85" ry="52" fill="#feb778"/><ellipse rx="73" ry="43" fill="#c44f36"/>'+detail+'</g>'+caption(358,174,'Внутри бури'),'Модель Юпитера и движение облаков');
+    }
+    form.addEventListener('change',draw);draw();
+  }
+  if([3,9,10,11].includes(id)){
+    const data={
+      3:[['Земля по сравнению с Венерой','Венера по сравнению с Землёй','Твёрдая поверхность есть…','Естественный спутник есть…','Привычная нам жизнь возможна…'],[['Больше','Меньше'],['Больше','Меньше'],...Array(3).fill(['Только на Земле','Только на Венере','У обеих планет'])],[0,1,2,0,0],'Вспомни, где слишком жарко и у кого есть Луна.'],
+      9:[['Земля','Нептун','Меркурий','Самый короткий год','Следующий по длине','Самый длинный год'],[...Array(3).fill(['88 земных суток','165 земных лет','1 земной год']),...Array(3).fill(['Земля','Нептун','Меркурий'])],[2,1,0,2,0,1],'Сравни 88 суток с 365 сутками.'],
+      10:[['Космическое тело А','Космическое тело Б','Космическое тело В'],Array(3).fill(['Луна','Земля','Плутон']),[1,0,2],'Луна меньше Земли, но крупнее Плутона.'],
+      11:[['Комета А','Комета Б','Комета В','Самый заметный хвост'],[...Array(3).fill(['Вверх','Влево','Вправо','Вниз']),['А','Б','В']],[1,0,2,1],'Хвост направлен от Солнца. Где комета получает больше тепла?']
+    }[id];
+    const [labels,options,keys,hint]=data;
+    root.innerHTML='<div></div><div></div>';
+    const f=root.lastElementChild;
+    exercise(f,labels.map((v,i)=>choices(v,options[i])),keys,hint,()=>record(labels.map((s,i)=>s+' — '+options[i][keys[i]]).join('. ')));
+    if(id===10){
+      function draw(){
+        const fields=f.querySelectorAll('select');
+        root.firstElementChild.innerHTML=scene([66,18,12].map((r,i)=>{
+          const x=[95,252,389][i],v=fields[i].value;
+          return (v===''?circle(x,80,r,'#7c92bc'):globe([10,3,9][v],x,80,r))+caption(x,174,'АБВ'[i]+(v===''?'':' · '+options[i][v]));
+        }).join(''),'Сравнение размеров космических тел');
+      }
+      f.addEventListener('change',draw);draw();
+    }
+    if(id===11){
+      const draw=()=>{
+        const points=[[64,138],[240,68],[406,138]];
+        root.firstElementChild.innerHTML=scene(globe(0,240,138,27)+points.map(([x,y],i)=>{
+          const v=f.querySelectorAll('select')[i].value;
+          return `<g transform="translate(${x} ${y})">${v===''?'':'<g transform="rotate('+[0,-90,90,180][v]+')">'+area('M0 0L-9 -42H9Z','#83c7ff')+'</g>'}${circle(0,0,9,'#fff4cb')}</g>`+caption(x+19,y-13,'АБВ'[i]);
+        }).join(''),'Три положения кометы вокруг Солнца',200);
+      };
+      f.addEventListener('change',draw);draw();
+    }
+  }
+}
+
+// Локальные вложения. Храним сам файл в IndexedDB, без отправки в сеть.
+let mediaDB;
+const previews=new Set();
+function mediaAction(method,key,file){
+  if(!mediaDB)mediaDB=new Promise((resolve,reject)=>{
+    const req=indexedDB.open('iskorka-works',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('files');
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+  return mediaDB.then(db=>new Promise((resolve,reject)=>{
+    const tx=db.transaction('files',method==='get'?'readonly':'readwrite');
+    const store=tx.objectStore('files');
+    const req=method==='put'?store.put(file,key):method==='clear'?store.clear():store[method](key);
+    tx.oncomplete=()=>resolve(req.result);
+    tx.onabort=()=>reject(tx.error);
+  }));
+}
+async function mediaPanel(box,id,editable){
+  const key=(adult?'demo-':'child-')+id;
+  const status=document.createElement('p');
+  status.setAttribute('role','status');
+  const display=document.createElement('div');
+  box.append(display,status);
+  let url;
+  function preview(file){
+    display.replaceChildren();
+    if(url){URL.revokeObjectURL(url);previews.delete(url);}
+    if(!file)return;
+    const item=document.createElement(file.type.startsWith('video/')?'video':'img');
+    item.controls=true;item.alt='Практическая работа';item.preload='metadata';
+    url=URL.createObjectURL(file);previews.add(url);item.src=url;
+    const link=document.createElement('a');link.href=url;link.download=file.name;link.textContent='Скачать работу';
+    display.append(item,link);
+    if(editable){
+      const del=document.createElement('button');del.className='btn secondary';del.textContent='Удалить вложение';
+      del.onclick=async()=>{
+        if(!confirm('Удалить прикреплённую работу?'))return;
+        try{await mediaAction('delete',key);preview(null);status.textContent='Вложение удалено.';}
+        catch{status.textContent='Не удалось удалить файл.';}
+      };
+      display.append(del);
+    }
+  }
+  try{
+    const file=await mediaAction('get',key);
+    if(!box.isConnected)return;
+    preview(file);
+  }catch{status.textContent='Хранилище вложений недоступно. Открой курс через Live Server и разреши сохранение данных.';return;}
+  if(!editable)return;
+  const input=document.createElement('input');input.type='file';input.accept='image/*,video/*';
+  const label=document.createElement('label');label.textContent='Прикрепить фото или видео работы · один файл на тему, только в этом браузере';
+  label.append(input);box.prepend(label);
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    input.value='';
+    if(!/^(image|video)\//.test(file.type)){status.textContent='Выбери фотографию или видео.';return;}
+    if(url&&!confirm('Заменить прежнее вложение?'))return;
+    input.disabled=true;
+    try{
+      await mediaAction('put',key,file);
+      if(box.isConnected)preview(file);
+      status.textContent='Работа сохранена в бортжурнале.';
+    }catch{status.textContent='Не удалось сохранить файл. Проверь свободное место или выбери файл меньшего размера.';}
+    finally{input.disabled=false;}
+  };
+}
+
+;
+// Цвет, оттенок фона и короткие игры для остановок маршрута.
+const stops=[
+ ['#c4b7ff','#423270'],['#ffda80','#663c43'],['#ffd5af','#503e4c'],
+ ['#ffbc85','#703b39'],['#83efca','#155261'],['#ffac99','#733444'],
+ ['#ffd69b','#694153'],['#ffdf9d','#544471'],['#8bf5ef','#125065'],
+ ['#9fcaff','#273f81'],['#ffc5df','#603568'],['#adeaff','#29496b']
+];
+function themeFor(id){
+  const [gold,tint]=stops[id];
+  return '--accent:'+gold+';--tint:'+tint+';--angle:'+(110+id*13)+'deg';
+}
+const breaks=[
+ null,
+ null,
+ ['Загадка с Меркурия','За три месяца земного лета я успеваю облететь Солнце и ещё четыре дня лететь по новому кругу. Сколько земных суток длится мой год?','88 земных суток','В июне, июле и августе вместе 92 дня. Вычти четыре.'],
+ ['Найди ошибку','«Ближе всех к Солнцу Меркурий. Значит, там и жарче всего!» В каком предложении Гелик ошибся?','Во втором. Жарче всего на Венере.','Вспомни, какая планета укутана плотной оболочкой из газов.'],
+ ['Ночная загадка','То я круглая, как мячик,<br>То похожа на серпок.<br>Загляну в твоё окошко,<br>Освещу весь потолок.<br>Кто я?','Луна','Я кружу вокруг Земли и отражаю солнечный свет.'],
+ ['Кто прислал сообщение?','«Я на Марсе. Вижу камни и следы своих колёс. Рук у меня нет, но снимок для тебя я уже сделал!»','Марсоход','Это робот, который изучает поверхность Красной планеты.'],
+ ['Покажи без слов','Одним пальцем проведи по воздуху полосу, а другим нарисуй круг. Какой палец показал движение облаков внутри Большого Красного Пятна?','Тот, который рисовал круг.','Вспомни, как кружатся облака в огромной буре.'],
+ ['Загадка в рифму','Издали мы как браслеты,<br>Что надеты на планету.<br>Подлети поближе к нам —<br>Льдинки мчатся тут и там!','Кольца Сатурна','Планета, которую мы окружаем, идёт шестой от Солнца.'],
+ ['Письмо без подписи','Гелик нашёл записку. «Я седьмая планета от Солнца. У меня тонкие кольца, а вращаюсь я словно лёжа на боку». Кто оставил записку — Сатурн, Уран или Нептун?','Уран. Его ось почти горизонтальна.','На карте найди планету между Сатурном и Нептуном.'],
+ ['Космические часы','Нарисуй пальцем круг по ходу часовой стрелки. Это вращается Нептун на нашей схеме. Как показать полёт Тритона?','Проведи пальцем круг в обратную сторону.','Тритон движется вокруг планеты в сторону, противоположную её вращению.'],
+ ['Новая концовка','Прочитай считалку. Замени последние две строчки так, чтобы Плутон остался с нами. Попробуй придумать рифму!','А вдали летит Плутон —<br>В нашей дружной группе он!','Попробуй подобрать рифму к имени «Плутон». Например, «он» или «чемпион».'],
+ ['Загадка на прощание','Солнце греет мне бочок —<br>Появляется хвосток.<br>Я из пыли и из льда.<br>Хвост заметен не всегда.<br>Кто я?','Комета','Во мне есть лёд, пыль и кусочки камня.']
+];
+const rhyme=['Раз! Меркурий,','Два! Венера,','Три! Земля,','Четвёртый — Марс.','Пять! Юпитер,','Шесть! Сатурн,','Семь! Уран,','Восьмой — Нептун.'];
+const verseStart='Светит Солнце, а вокруг<br>Есть планеты, восемь штук.<br>Вам планеты по порядку<br>Перечислю я сейчас…',verseEnd='Номер «девять» звать Плутон,<br>Тот, кто лишний — выйди вон!';
+function playBreak(id){
+ if(id===0)return;
+ const box=document.createElement('section');
+ box.className='play-break';
+ const [title,question,answer,hint]=breaks[id]||['Считалка про планеты'];
+ const game=id===1?`<p>Читай вслух и нажимай на каждую строчку, чтобы открыть название планеты.</p>
+ <div class="rhyme"><div>${verseStart}</div>
+ <div class="verses">${rhyme.map((s,i)=>'<button type="button" aria-expanded="false">'+s.split(' ')[0]+' …</button>').join('')}</div></div>
+ <button class="btn secondary reveal" type="button">Открыть все строки</button>
+ <div class="ending" hidden>${verseEnd}<p><b>Гелик</b> · Постой, Плутон, мы ещё встретимся! Раньше тебя считали девятой планетой, а теперь относят к карликовым. Ты по-прежнему в Солнечной системе. Мы навестим тебя в теме 10.</p></div>`:
+ `<div class="puzzle"><div class="verse">${question}</div><div class="clues"><details><summary>Подсказка</summary><p>${hint}</p></details><details><summary>${['','', 'Ответ','Проверить догадку','Отгадка','Кто это?','Проверить','Отгадка','Кто написал?','Проверить','Вариант Гелика','Отгадка'][id]}</summary><p>${answer}</p></details></div></div>`;
+ const recap=id===10?`<div class="recap"><div>${verseStart}</div><div>${rhyme.slice(0,4).join('<br>')}</div><div>${rhyme.slice(4).join('<br>')}</div><strong>${verseEnd}</strong></div><p>В считалке Плутон назван девятым, как в старых книгах. Сегодня его относят к карликовым планетам.</p>`:'';
+ box.innerHTML='<div class="eyebrow">✦ Игровая пауза · по желанию</div><h2>'+title+'</h2>'+recap+game;
+ document.getElementById('theory').after(box);
+ if(id!==1)return;
+ const lines=[...box.querySelectorAll('.verses button')],all=box.querySelector('.reveal'),end=box.querySelector('.ending');
+ function show(b,i,on){
+   b.setAttribute('aria-expanded',String(on));
+   b.textContent=on?rhyme[i]:rhyme[i].split(' ')[0]+' …';
+ }
+ function refresh(){
+   end.hidden=!lines.every(b=>b.getAttribute('aria-expanded')==='true');
+   all.textContent=end.hidden?'Открыть все строки':'Спрятать названия и повторить';
+ }
+ lines.forEach((b,i)=>b.onclick=()=>{show(b,i,b.getAttribute('aria-expanded')!=='true');refresh()});
+ all.onclick=()=>{lines.forEach((b,i)=>show(b,i,end.hidden));refresh()};
+}
+
+;
+// Настройки курса и сохранение прогресса
+const STORAGE_KEY = "iskorka-course-v1";
+const PASS_SCORE = 3;
+const TOTAL = LESSONS.length;
+const main = document.getElementById("main");
+const blankState = () => ({scores:{}, completed:[], activities:[], notes:{}, final:blankFinal()});
+let storageAvailable = true;
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return blankState();
+    const data = JSON.parse(raw);
+    if(!data || !data.scores || !Array.isArray(data.completed) || !Array.isArray(data.activities) || !data.notes) return blankState();
+    // Старые сохранения сохраняют все уроки; добавляется только заключительный блок.
+    return {...data,final:{...blankFinal(),...(data.final||{})}};
+  } catch { storageAvailable = false; return blankState(); }
+}
+let adult=false;
+let state = loadState();
+let childState=state;
+function saveState(){
+  if(adult)return;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch { storageAvailable = false; }
+}
+function isDone(id){ return state.completed.includes(id); }
+function isOpen(id){ return adult || id === 0 || isDone(id-1); }
+function firstOpen(){ return LESSONS.find(l=>!isDone(l.id) && isOpen(l.id)); }
+function scoreSum(){ return LESSONS.reduce((sum,l)=>sum+(state.scores[l.id]||0),0); }
+// Начисление искр: повторные попытки улучшают лучший результат, но не суммируются.
+function recordResult(id,score){
+  if(!adult && (!isOpen(id) || !state.activities.includes(id)))return false;
+  state.scores[id]=Math.max(score,state.scores[id]||0);
+  const passed=score>=PASS_SCORE;
+  if(passed&&!isDone(id))state.completed.push(id);
+  saveState();
+  return passed;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function orb(l){
+  if(l.id===11)return `<span class="orb painted" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#86718d" d="M7 48L18 24 47 9 69 15 88 35 92 58 74 82 46 93 20 80 8 64Z"/>
+    <path fill="#d2a88e" d="M7 48L18 24 47 9 69 15 83 35 69 62 43 76 19 68Z"/>
+    <path fill="#ffe0af" d="M7 48L18 24 47 9 69 15 40 23 19 42Z"/>
+    <path fill="#554865" d="M88 35L92 58 74 82 46 93 20 80 49 83 76 67Z"/>
+    <g fill="#79596a" stroke="#f1c299" stroke-width="3"><ellipse cx="35" cy="44" rx="13" ry="11"/><circle cx="61" cy="29" r="7"/><circle cx="57" cy="59" r="8"/></g>
+    <path fill="#bda3ac" d="M79 8L91 4 98 14 90 23 80 18ZM4 75L13 81 10 90 1 88Z"/>
+  </svg></span>`;
+  if(l.id>=1&&l.id<=10)return '<span class="orb painted" aria-hidden="true"><svg viewBox="0 0 100 100">'+globe(l.id-1,50,50,l.id===7?41:47)+'</svg></span>';
+  return '<span class="orb '+l.planet+'" aria-hidden="true">'+(l.emoji||"")+'</span>';}
+function label(l){return l.id ? "Тема "+l.id : "Вводный блок";}
+function stateText(id){return isDone(id)?"Пройдено":isOpen(id)?"Доступно":"Закрыто";}
+function storageNotice(){return storageAvailable?"":'<p class="notice">Браузер не разрешает сохранять данные. Прогресс работает до закрытия страницы.</p>';}
+
+function updateSidebar(active){
+  const count = LESSONS.filter(l=>isDone(l.id)).length;
+  document.getElementById("fuel").textContent=scoreSum();
+  const finalCount=FINAL_STAGES.filter(s=>stageDone(s.page)).length;
+  const totalSteps=TOTAL+FINAL_STAGES.length, done=count+finalCount;
+  document.getElementById("progress-text").textContent=count+" / "+TOTAL+" остановок · "+finalCount+" / "+FINAL_STAGES.length+" финальных этапов";
+  document.getElementById("progress-fill").style.width=(done/totalSteps*100)+"%";
+  document.getElementById("progress-track").setAttribute("aria-valuenow",done);
+  document.getElementById("route").innerHTML=MODULES.map(m=>'<div class="side-module">'+m.title+'</div>'+m.ids.map(id=>{
+    const l=LESSONS[id], cls='side-item '+(isDone(id)?"done ":"")+(active===id?"active ":"")+(!isOpen(id)?"locked":"");
+    const contents='<span>'+l.id+'</span><span>'+esc(l.short)+'</span><span class="status">'+(isDone(id)?"✓":isOpen(id)?"→":"🔒")+'</span>';
+    return isOpen(id)?'<a class="'+cls+'" href="#lesson-'+id+'" '+(active===id?'aria-current="page"':'')+'>'+contents+'</a>':'<div class="'+cls+'" aria-label="'+esc(l.short)+' — закрыто">'+contents+'</div>';
+  }).join("")).join("")+'<div class="side-module">Возвращение на Землю</div>'+FINAL_STAGES.map(s=>stageMarkup(s,true,active)).join("");
+}
+function heroArt(){return `<svg viewBox="0 0 350 300" role="img" aria-label="Гелик в космическом корабле рядом с планетами">
+  <defs>
+    <linearGradient id="ship" x2="1" y2="1"><stop stop-color="#fff9e7"/><stop offset="1" stop-color="#a6adee"/></linearGradient>
+    <radialGradient id="planet" cx="36%" cy="29%" r="77%"><stop stop-color="#f9bd91"/><stop offset=".55" stop-color="#d87991"/><stop offset="1" stop-color="#a04783"/></radialGradient>
+    <radialGradient id="blue-planet" cx="32%" cy="25%" r="83%"><stop stop-color="#9da9ed"/><stop offset=".56" stop-color="#6569ce"/><stop offset="1" stop-color="#393e91"/></radialGradient>
+    <radialGradient id="blue-shade" cx="33%" cy="24%" r="83%"><stop offset=".45" stop-color="#25266d" stop-opacity="0"/><stop offset="1" stop-color="#25266d" stop-opacity=".46"/></radialGradient>
+    <clipPath id="blue-planet-clip"><circle cx="48" cy="224" r="37"/></clipPath>
+  </defs>
+  <!-- Дальняя часть кольца находится за планетой. -->
+  <g transform="translate(273 68) rotate(-22)">
+    <ellipse rx="63" ry="18" fill="none" stroke="#e2a58d" stroke-width="8"/>
+    <ellipse rx="63" ry="18" fill="none" stroke="#ffd2ad" stroke-width="3"/>
+    <circle r="44" fill="url(#planet)"/>
+    <!-- Ближняя половина кольца перекрывает диск планеты. -->
+    <path d="M-63 0 A63 18 0 0 0 63 0" fill="none" stroke="#e2a58d" stroke-width="8"/>
+    <path d="M-63 0 A63 18 0 0 0 63 0" fill="none" stroke="#ffd9b5" stroke-width="3"/>
+  </g>
+  <!-- Плавные атмосферные пояса ограничены контуром синей планеты. -->
+  <circle cx="48" cy="224" r="37" fill="url(#blue-planet)"/>
+  <g clip-path="url(#blue-planet-clip)" transform="rotate(-10 48 224)" fill="none">
+    <path d="M2 195 Q48 216 94 195" stroke="#a6b0ef" stroke-width="7" opacity=".43"/>
+    <path d="M2 208 Q48 232 94 208" stroke="#b7bdf5" stroke-width="10" opacity=".76"/>
+    <path d="M2 223 Q48 246 94 223" stroke="#4447a5" stroke-width="5" opacity=".47"/>
+    <path d="M2 233 Q48 252 94 233" stroke="#9ba6ed" stroke-width="7" opacity=".58"/>
+  </g>
+  <circle cx="48" cy="224" r="37" fill="url(#blue-shade)"/>
+  <g fill="#ffeab0"><path d="M65 39l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M309 209l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="113" cy="78" r="3"/><circle cx="318" cy="129" r="3"/><circle cx="102" cy="247" r="3"/><circle cx="182" cy="37" r="2"/></g>
+  <g transform="translate(175 151) rotate(24)">
+    <path d="M-22 64Q0 115 22 64L14 52H-14Z" fill="#ff9e57"/><path d="M-8 64Q0 91 8 64Z" fill="#fff1ad"/>
+    <path d="M-29 22L-50 72-18 58M29 22L50 72 18 58" fill="#ff8ea2" stroke="#e5678c" stroke-width="3"/>
+    <path d="M0 -92C-46 -52 -47 17 -23 64H23C47 17 46 -52 0 -92Z" fill="url(#ship)" stroke="#f8f7ff" stroke-width="3"/>
+    <path d="M0 -92Q-25 -68 -30 -47H30Q25 -68 0 -92" fill="#ff8ea2"/>
+    <circle cy="-10" r="29" fill="#384766" stroke="#7778ca" stroke-width="5"/>
+    <path d="M-13 -25L-21 -34M14 -25L22 -34" stroke="#8ee6a4" stroke-width="3"/><circle cx="-21" cy="-34" r="4" fill="#c5f7a1"/><circle cx="22" cy="-34" r="4" fill="#c5f7a1"/>
+    <ellipse cy="-10" rx="21" ry="20" fill="#a8e99b"/><ellipse cx="-7" cy="-13" rx="5" ry="7" fill="#26374e"/><ellipse cx="8" cy="-13" rx="5" ry="7" fill="#26374e"/><circle cx="-6" cy="-15" r="2" fill="white"/><circle cx="9" cy="-15" r="2" fill="white"/><path d="M-6 -1Q0 6 7 -1" fill="none" stroke="#26374e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M0 26l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1Z" fill="#f7bf58"/>
+  </g>
+  </svg>`;}
+function renderMap(){
+  const next=firstOpen();
+  main.innerHTML='<section class="hero"><div><div class="eyebrow">БОРТОВОЙ КОМПЬЮТЕР · МИССИЯ 01</div><h1>К звёздам<br>вместе с Геликом!</h1><p>Первое знакомство с Солнечной системой: Солнце и планеты. Исследуй космос, собирай искры знаний и открывай новые остановки.</p>'+
+  '<a class="btn" href="'+(next?'#lesson-'+next.id:'#'+nextFinal())+'">'+(next?(isDone(0)?"Продолжить путешествие":"Начать путешествие"):certificateDone()?"Мой сертификат":"Продолжить финальную миссию")+' →</a></div><div class="hero-art">'+heroArt()+'</div></section>'+
+  storageNotice()+
+  (!next?'<section class="card completion"><h2>'+(certificateDone()?"🏆 Миссия выполнена!":"🚀 Все остановки пройдены!")+'</h2><p>'+(certificateDone()?"Гелик благодарит тебя за помощь! Сертификат и открытия ждут тебя.":"Остался заключительный этап: викторина, рассказ землянам и именная награда.")+'</p><a class="btn secondary" href="#'+nextFinal()+'">'+(certificateDone()?"Мой сертификат":"К финальной миссии")+' →</a></section>':"")+
+  '<div class="section-head"><h2>Карта путешествия</h2><small>5 учебных модулей · 11 тем · финал</small></div><div class="module-grid">'+MODULES.map((m,i)=>
+    '<section class="module" style="'+themeFor(m.ids[0])+'"><div class="module-header"><span class="module-number">'+i+'</span><h3>'+esc(m.title)+'</h3></div>'+
+    m.ids.map(id=>{const l=LESSONS[id];const content=orb(l)+'<span class="mission-name">'+esc(l.short)+'<small>'+label(l)+' · '+l.time+'</small></span><span class="badge '+(isDone(id)?"done":isOpen(id)?"open":"")+'">'+(isDone(id)?"✓ ":"")+stateText(id)+'</span>';return isOpen(id)?'<a class="mission" href="#lesson-'+id+'">'+content+'</a>':'<div class="mission locked">'+content+'</div>';}).join("")+"</section>"
+  ).join("")+finalModule()+'</div>';
+}
+// Пролог открывается как небольшая интерактивная сценка.
+function introSceneMarkup(){
+  const first=INTRO_SCENES[0];
+  return '<section class="intro-scene" id="intro-scene" aria-labelledby="intro-title">'+
+    '<div class="intro-header"><div><div class="eyebrow">ПРОЛОГ · ВСТРЕЧА С ГЕЛИКОМ</div><h2 id="intro-title">Неожиданный гость</h2></div><span id="intro-count" class="intro-count">1 из '+INTRO_SCENES.length+'</span></div>'+
+    '<div class="intro-stage"><div class="intro-art">'+heroArt()+'</div><div class="intro-dialog">'+
+    '<div class="intro-speaker"><span aria-hidden="true">👽</span> Гелик</div>'+
+    '<button type="button" class="intro-message" id="intro-message" aria-describedby="intro-hint"><span aria-live="polite" aria-atomic="true"><span class="intro-chapter" id="intro-chapter">'+esc(first.title)+'</span><span class="intro-line" id="intro-line">'+esc(first.text)+'</span></span><span class="intro-click" aria-hidden="true">Щёлкни, чтобы продолжить ▸</span></button>'+
+    '</div></div>'+
+    '<div class="intro-dots" id="intro-dots" aria-hidden="true">'+INTRO_SCENES.map((_,i)=>'<span class="intro-dot'+(i===0?' current':'')+'"></span>').join("")+'</div>'+
+    '<div class="intro-controls"><button type="button" class="btn secondary" id="intro-prev" disabled>← Назад</button><button type="button" class="intro-replay" id="intro-replay" disabled>Сначала</button><button type="button" class="btn" id="intro-next">Далее →</button></div>'+
+    '<p id="intro-hint" class="intro-hint">Нажимай на реплику или «Далее». Можно пользоваться стрелками ← и → на клавиатуре, когда выбран диалог или его кнопки.</p></section>';
+}
+function bindIntroScene(){
+  const root=document.getElementById("intro-scene");
+  const el=id=>document.getElementById(id);
+  const prev=el("intro-prev"), next=el("intro-next"), replay=el("intro-replay"), message=el("intro-message");
+  let index=0;
+  const last=INTRO_SCENES.length-1;
+  function show(){
+    el("intro-chapter").textContent=INTRO_SCENES[index].title;
+    el("intro-line").textContent=INTRO_SCENES[index].text;
+    el("intro-count").textContent=(index+1)+" из "+INTRO_SCENES.length;
+    root.querySelectorAll(".intro-dot").forEach((dot,i)=>{
+      dot.classList.toggle("current",i===index);
+      dot.classList.toggle("seen",i<index);
+    });
+    prev.disabled=replay.disabled=index===0;
+    next.textContent=index===last?"К подготовке к старту →":"Далее →";
+    message.querySelector(".intro-click").textContent=index===last?"Щёлкни, чтобы готовиться к старту ▸":"Щёлкни, чтобы продолжить ▸";
+  }
+  function advance(){
+    if(index<last){index++;show();return;}
+    const theory=el("theory");
+    theory.setAttribute("tabindex","-1");
+    theory.focus({preventScroll:true});
+    theory.scrollIntoView({block:"start"});
+  }
+  function back(){if(index>0){index--;show();if(prev.disabled)next.focus({preventScroll:true});}}
+  prev.addEventListener("click",back);
+  next.addEventListener("click",advance);
+  message.addEventListener("click",advance);
+  replay.addEventListener("click",()=>{index=0;show();message.focus({preventScroll:true});});
+  root.addEventListener("keydown",event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    if(event.key==="ArrowRight"){event.preventDefault();advance();}
+    else if(event.key==="ArrowLeft"){event.preventDefault();back();}
+  });
+}
+function renderLesson(id){
+  const l=LESSONS[id];
+  if(!l||!isOpen(id)){location.hash="#map";return;}
+  const m=MODULES.find(m=>m.ids.includes(id));
+  main.innerHTML='<a class="back" href="#map">← Карта путешествия</a><section class="lesson-hero">'+orb(l)+'<div><div class="eyebrow">'+label(l)+' · '+esc(m.title)+'</div><h1>'+esc(l.title)+'</h1><p>⏱ '+l.time+' · '+stateText(id)+'</p></div></section>'+
+    (id===0?introSceneMarkup():'<div class="talk"><div class="avatar" aria-hidden="true">👽</div><div><strong>Гелик</strong><p>'+esc(l.story)+'</p></div></div>')+
+    '<section class="card" id="theory"><div class="eyebrow">01 · ИССЛЕДУЙ</div><h2>Что мы узнаем</h2><p>'+esc(l.goal)+'</p><div id="reading-card" class="reading-card" aria-live="polite" aria-atomic="true"></div><div class="reading-controls"><button class="btn secondary" id="reading-prev" type="button">← Назад</button><span id="reading-count"></span><button class="btn" id="reading-next" type="button">Далее →</button></div></section>'+
+    '<section class="card" id="training"><div class="eyebrow">02 · ПОПРОБУЙ</div><h2>Тренировка с Геликом</h2><p>'+esc(l.activity.prompt)+'</p><div id="activity-panel"></div><p id="activity-feedback" class="sr-status" role="status"></p></section>'+
+    '<section class="card"><div class="eyebrow">03 · СОЗДАЙ</div><h2>Практическое задание</h2><p>'+esc(l.practice)+'</p><div id="workshop"></div><div class="media" id="media"></div><label for="note">Запиши результат или своё открытие:</label><textarea id="note" maxlength="1500" placeholder="Сегодня я узнал(а)…">'+esc(state.notes[id]||"")+'</textarea><button class="btn secondary" id="save-note">Сохранить в бортжурнал</button><p role="status" id="note-status" class="sr-status"></p><small class="muted">Практику можно выполнить на бумаге. Запись необязательна для перехода.</small></section>'+
+    '<section class="card" id="quiz"><div class="eyebrow">04 · ПРОВЕРЬ СЕБЯ</div><h2>'+ (id===0?"Готов ли я к старту?":"Заправка «Искорки»") +'</h2><p>Верный ответ = 1 искра. Для перехода нужно '+PASS_SCORE+' из '+l.quiz.length+'.</p><p class="quiz-note">Лучший результат: '+(state.scores[id]||0)+' / '+l.quiz.length+'</p><div id="quiz-gate"></div></section>';
+  const note=document.getElementById("note"), noteStatus=document.getElementById("note-status");
+  const persistNote=()=>{state.notes[id]=note.value;saveState();noteStatus.textContent=storageAvailable?"✓ Запись сохранена":"Запись сохранена до закрытия страницы";};
+  document.getElementById("save-note").onclick=persistNote;
+  note.addEventListener("change",persistNote);
+  showReadingCards(l);
+  playBreak(id);
+  if(id===0)bindIntroScene();
+  renderActivity(l);
+  renderQuiz(l);
+  workshop(id);
+  mediaPanel(document.getElementById("media"),id,true);
+}
+function renderQuiz(l){
+  const container=document.getElementById("quiz-gate");
+  if(!container)return;
+  if(!adult && !state.activities.includes(l.id)){
+    container.innerHTML='<div class="notice">Сначала выполни тренировку с Геликом, чтобы открыть тест. <button class="btn secondary" id="go-training">К тренировке ↑</button></div>';
+    document.getElementById("go-training").onclick=()=>document.getElementById("training").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  container.innerHTML='<form id="quiz-form">'+l.quiz.map(([question,answers],i)=>'<fieldset class="question" id="q-'+i+'"><legend>'+(i+1)+'. '+esc(question)+'</legend>'+answers.map((answer,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(answer)+'</span></label>').join("")+'<div class="answer-feedback" aria-live="polite"></div></fieldset>').join("")+'<button class="btn" type="submit">Проверить ответы ⚡</button></form><div id="quiz-result" role="status"></div>';
+  document.getElementById("quiz-form").onsubmit=e=>{
+    e.preventDefault();
+    const form=e.currentTarget, answers=new FormData(form);
+    let score=0;
+    l.quiz.forEach((q,i)=>{
+      const correct=Number(answers.get("q"+i))===q[2];
+      if(correct)score++;
+      const group=document.getElementById("q-"+i);group.classList.add(correct?"correct":"wrong");
+      group.querySelector(".answer-feedback").innerHTML='<p class="feedback '+(correct?"good":"bad")+'">'+(correct?"✓ Верно! ":"Правильный ответ: "+esc(q[1][q[2]])+". ")+esc(q[3])+'</p>';
+    });
+    form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+    const passed=recordResult(l.id,score);
+    updateSidebar(l.id);
+    const result=document.getElementById("quiz-result");
+    result.innerHTML='<div class="result-box"><h3>'+ (passed?"🚀 Отличная работа!":"Ещё немного — и полетим!")+'</h3><p>Ты получил(а) '+score+' из '+l.quiz.length+' искр за эту попытку. Лучший результат: '+state.scores[l.id]+'.</p>'+
+      '<div class="fuel-segments" aria-label="'+score+' из '+l.quiz.length+' искр">'+l.quiz.map((_,i)=>'<span class="'+(i<score?"filled":"")+'"></span>').join("")+'</div>'+
+      '<p>'+(passed?(l.id===TOTAL-1?"Все остановки пройдены! Открыта итоговая викторина.":"Топлива достаточно — следующая остановка открыта."):"Повтори материал и попробуй ещё раз. Лучший результат не уменьшается.")+'</p>'+
+      '<div class="button-row"><button class="btn secondary" id="retry">Повторить тест</button><button class="btn secondary" id="review">К материалу ↑</button>'+
+      (isDone(l.id)?'<a class="btn" href="'+(l.id===TOTAL-1?"#final":"#lesson-"+(l.id+1))+'">'+(l.id===TOTAL-1?"К итоговой викторине →":"Следующая остановка →")+'</a>':"")+'</div></div>';
+    document.getElementById("retry").onclick=()=>{renderQuiz(l);document.getElementById("quiz").scrollIntoView({behavior:"smooth"});};
+    document.getElementById("review").onclick=()=>document.getElementById("theory").scrollIntoView({behavior:"smooth"});
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+}
+function renderJournal(){
+  main.innerHTML='<div class="eyebrow">ЛИЧНЫЕ ОТКРЫТИЯ</div><h1>Бортжурнал путешественника</h1><p class="muted">Здесь хранятся твои заметки, тренировки и лучшие результаты.</p>'+storageNotice()+
+    '<section class="card"><h2>Твои достижения</h2><p><strong>'+state.completed.length+' / '+TOTAL+'</strong> остановок · <strong>'+scoreSum()+' / '+(TOTAL*4)+'</strong> искр</p>'+
+    LESSONS.map(l=>'<article class="journal-entry"><div class="mission"><span>'+orb(l)+'</span><span class="mission-name">'+esc(l.short)+'<small>'+stateText(l.id)+' · Тренировка: '+(state.activities.includes(l.id)?"готово":"не пройдена")+'</small></span><strong>'+(state.scores[l.id]||0)+'/4 ⚡</strong></div>'+
+      (state.notes[l.id]?.trim()?'<p>'+esc(state.notes[l.id])+'</p>':'<p class="muted">Пока нет записи.</p>')+
+      (isOpen(l.id)?'<a class="back" href="#lesson-'+l.id+'">Открыть тему →</a>':"")+'</article>').join("")+'</section>'+finalJournal();
+}
+function renderHelp(){
+  main.innerHTML='<div class="eyebrow">БОРТОВАЯ ИНСТРУКЦИЯ</div><h1>Как устроен курс</h1><section class="card"><h2>Правила для путешественника</h2><ol><li>Начни с вводной остановки.</li><li>Прочитай объяснения и выполни интерактивную тренировку.</li><li>Сделай практическое задание, при желании запиши результат.</li><li>Ответь на 4 вопроса. Три верных ответа открывают следующую остановку.</li><li>Если не получилось, повтори материал и тест. Попытки не ограничены.</li><li>После всех остановок пройди итоговую викторину: минимум 12 верных ответов из 15.</li><li>Подготовь рассказ землянам, затем создай и распечатай сертификат исследователя.</li></ol><p>Искры — игровые баллы за лучший результат каждой темы, а не расходуемые деньги или реальные ресурсы. Повторный тест не даёт начислить искры дважды.</p><a class="btn" href="#map">К карте →</a></section><section class="card"><h2>Для взрослого</h2><p>Курс предназначен для младших школьников. Достаточно одного устройства и браузера, регистрация не требуется. Практика рассчитана на простые материалы; помогите ребёнку по необходимости.</p><p>Прогресс хранится только в браузере на этом устройстве. Нет учётных записей, серверной проверки практики или общего журнала преподавателя.</p><button class="btn danger" id="reset-progress">Сбросить прогресс курса</button></section><section class="card sources"><h2>Источники и дополнительные материалы</h2><p>Для чтения вместе со взрослым. Ссылки открываются в новой вкладке и требуют подключения к интернету.</p><h3>На русском языке</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://www.planetarium-moscow.ru/about/exponats/masshtabnaya-model-solnechnoy-sistemyi-90">Московский планетарий — масштабная модель Солнечной системы</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://elementy.ru/email/5021750/Pochemu_Luna_ne_padaet_na_Zemlyu">«Элементы» — почему Луна не падает на Землю?</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.planetarium-moscow.ru/blog/articles/bombardirovki-yupitera">Московский планетарий — столкновения космических тел с Юпитером</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.planetarium-moscow.ru/blog/articles/perseidyi---znamenityiy-zvezdopad-iz-sozvezdiya-persey">Московский планетарий — откуда берётся звездопад Персеиды</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://bigenc.ru/wiki/%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B5">Большая российская энциклопедия — Солнце</a></li></ul><h3>На английском языке</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://science.nasa.gov/solar-system/solar-system-facts/">NASA — Солнечная система</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://science.nasa.gov/solar-system/planets/">NASA — планеты и карликовые планеты</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/">NASA — малые тела</a></li></ul><p class="muted">Гелик, корабль и схема полёта — художественная условность. Иллюстрации условные, не в масштабе.</p></section>';
+  const reset=document.getElementById("reset-progress");
+  reset.hidden=adult;
+  reset.style.display=adult?"none":"";
+  reset.insertAdjacentHTML("beforebegin",'<p>Режим взрослого открывает все темы, тесты, рассказ и образец сертификата. Пробные ответы не записываются в результаты ученика. При обновлении страницы включается обычный режим.</p><button class="btn" id="adult">'+(adult?"Выйти из режима взрослого":"Включить режим взрослого")+'</button> ');
+  document.getElementById("adult").onclick=()=>{
+    if(!adult)childState=state;
+    adult=!adult;
+    state=adult?blankState():childState;
+    if(adult)state.final.certificate={name:"Образец",date:new Date().toLocaleDateString("ru-RU")};
+    location.hash="#map";
+    render();
+  };
+  reset.onclick=async()=>{
+    if(!confirm("Удалить все результаты, вложения и записи этого устройства? Восстановить их не получится."))return;
+    try{await mediaAction("clear");}catch{alert("Не удалось очистить хранилище вложений.");}
+    state=blankState();saveState();location.hash="#map";render();
+  };
+}
+function render(){
+  previews.forEach(url=>URL.revokeObjectURL(url));
+  previews.clear();
+  document.getElementById("nav-help").textContent=adult?"Правила · режим взрослого":"Правила";
+  const hash=location.hash||"#map";
+  const match=hash.match(/^#lesson-(\d+)$/), id=match?Number(match[1]):-1;
+  const page=hash==="#journal"?"journal":hash==="#help"?"help":FINAL_STAGES.some(s=>hash==="#"+s.page)?hash.slice(1):"map";
+  ["map","journal","help"].forEach(p=>{
+    const link=document.getElementById("nav-"+p);link.classList.toggle("active",p===page);
+    if(p===page)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+  });
+  main.style.cssText=match&&LESSONS[id]?themeFor(id):"";
+  updateSidebar(match?id:page);
+  if(match){renderLesson(id);}else if(page==="journal"){renderJournal();}else if(page==="help"){renderHelp();}else if(page==="final"){renderFinal();}else if(page==="reflection"){renderReflection();}else if(page==="certificate"){renderCertificate();}else renderMap();
+  if(hash==="#journal")main.querySelectorAll(".journal-entry").forEach((entry,i)=>{
+    const box=document.createElement("div");box.className="media";entry.append(box);mediaPanel(box,i,false);
+  });
+  window.scrollTo(0,0);main.focus({preventScroll:true});
+}
+window.addEventListener("hashchange",render);
+render();
+
+</script></body>
+</html>
